@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 
 from papertrader.config import load_config
+from papertrader.data import repair_unadjusted_splits
 from papertrader.engine import simulate
 from papertrader.run_daily import run
 from papertrader.strategies import sma_trend
@@ -54,6 +55,24 @@ def test_sma_warmup_is_flat():
     df = _flat(n=150)
     s = sma_trend(df, window=100)
     assert (s.iloc[:99] == 0).all()
+
+
+def test_split_repair():
+    idx = pd.bdate_range("2026-01-05", periods=10)
+    close = np.array([1000.0] * 5 + [10.0] * 5)   # 5日目と6日目の間で 1:100 分割（未調整）
+    df = pd.DataFrame({"Open": close, "High": close, "Low": close, "Close": close, "Volume": 1.0}, index=idx)
+    fixed, notes = repair_unadjusted_splits(df)
+    assert len(notes) == 1 and "1:100" in notes[0]
+    assert np.allclose(fixed["Close"], 10.0)      # 履歴が連続になる
+    assert fixed["Volume"].iloc[0] == 100.0       # 出来高は逆に増やす
+
+
+def test_split_repair_ignores_normal_moves():
+    idx = pd.bdate_range("2026-01-05", periods=10)
+    close = np.array([100, 101, 99, 100, 102, 98, 97, 99, 100, 101], dtype=float)
+    df = pd.DataFrame({"Open": close, "High": close, "Low": close, "Close": close, "Volume": 1.0}, index=idx)
+    fixed, notes = repair_unadjusted_splits(df)
+    assert notes == [] and np.allclose(fixed["Close"], close)
 
 
 def test_end_to_end_synthetic():

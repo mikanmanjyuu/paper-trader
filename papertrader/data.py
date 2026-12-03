@@ -50,6 +50,32 @@ def clean_frame(df: pd.DataFrame) -> pd.DataFrame:
     return out.dropna(subset=["Open", "Close"])
 
 
+# 分割比率の候補（1口→k口）。yfinanceが分割の調整を漏らしたときの検出に使う。
+KNOWN_SPLIT_RATIOS = [2, 3, 4, 5, 10, 20, 50, 100, 200, 500, 1000]
+
+
+def repair_unadjusted_splits(df: pd.DataFrame, tol: float = 0.06) -> tuple[pd.DataFrame, list[str]]:
+    """分割が価格に反映されていない履歴を補正する（順分割のみ）。
+
+    判定: 前日終値→当日始値の比が 1/k（kは上の候補、誤差tol以内）なら分割とみなし、
+    それ以前の価格を k で割り、出来高を k 倍する。補正した内容は notes に残す。
+    ※ 実際の暴落で価格が1/2以下になるケースを誤検出しうるため、株式市場のみで使う。
+    """
+    notes: list[str] = []
+    ratio = df["Open"] / df["Close"].shift(1)
+    out = df.copy()
+    for d, r in ratio[ratio <= 0.6].items():
+        k = 1.0 / r
+        best = min(KNOWN_SPLIT_RATIOS, key=lambda x: abs(x - k) / x)
+        if abs(best - k) / best <= tol:
+            mask = out.index < d
+            for c in ["Open", "High", "Low", "Close"]:
+                out.loc[mask, c] = out.loc[mask, c] / best
+            out.loc[mask, "Volume"] = out.loc[mask, "Volume"] * best
+            notes.append(f"分割を検出し履歴を補正（{d.date()} 1:{best}）")
+    return out, notes
+
+
 def fetch_yahoo(symbol: str, period: str, retries: int = 3) -> pd.DataFrame:
     import yfinance as yf  # 合成/キャッシュモードでは不要なので関数内で読む
 
@@ -124,6 +150,11 @@ def get_prices(
                 raise
             df, fetched_ok = cached, False
             notes.append(f"取得失敗のためキャッシュを使用（{e}）")
+
+    # 株式の分割調整漏れを補正（キャッシュには補正前の生データを保存済み）
+    if market_cfg.get("fix_splits"):
+        df, split_notes = repair_unadjusted_splits(df)
+        notes.extend(split_notes)
 
     # 24時間市場（FX/暗号資産）の未確定の当日足は、先読み・ブレを避けるため捨てる。
     if market_cfg.get("drop_today_bar"):

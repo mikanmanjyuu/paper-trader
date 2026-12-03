@@ -46,13 +46,13 @@ def run(cfg: dict, mode: str, data_dir: Path, reports_dir: Path, now: datetime) 
                 continue
             if not pr.fetched_ok:
                 n_fail += 1
-            issues = check_frame(pr.df, mcfg, today) + pr.notes
-            status = "✅ 正常" if not issues else "⚠️ " + " / ".join(issues)
+            issues = check_frame(pr.df, mcfg, today)       # 警告（要確認）
+            status_parts = [f"⚠️ {i}" for i in issues] + [f"ℹ️ {n}" for n in pr.notes]  # ℹ️は通常動作の記録
+            status = "✅ 正常" if not status_parts else " / ".join(status_parts)
             health.append({"symbol": sym, "last": str(pr.df.index[-1].date()) if len(pr.df) else "-",
                            "rows": len(pr.df), "status": status})
             for i in issues:
-                if not i.startswith("未確定"):  # 当日足の除外は通常動作なのでアラートにしない
-                    alerts.append(f"🟡 {sym}: {i}")
+                alerts.append(f"🟡 {sym}: {i}")
 
             for strat in cfg["strategies"]:
                 signal = STRATEGIES[strat["name"]](pr.df, **strat.get("params", {}))

@@ -23,6 +23,7 @@ alerts:
 #   stale_days     : 最終データがこの日数より古いと警告
 #   drop_today_bar : 未確定の当日足を捨てるか（24時間市場のFX/暗号資産はtrue）
 #   calendar       : business=平日のみ / all=毎日（合成データ生成用）
+#   fix_splits     : 分割の調整漏れを自動補正するか（株式のみtrue。補正内容はレポートに記録）
 markets:
   jp_stock:
     label: 日本株
@@ -31,6 +32,7 @@ markets:
     stale_days: 6
     drop_today_bar: false
     calendar: business
+    fix_splits: true
   us_stock:
     label: 米国株
     cost_bps: 10
@@ -38,6 +40,7 @@ markets:
     stale_days: 6
     drop_today_bar: false
     calendar: business
+    fix_splits: true
   fx:
     label: FX
     cost_bps: 5

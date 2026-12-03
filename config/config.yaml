@@ -1,0 +1,87 @@
+# =====================================================================
+# paper-trader 設定ファイル（UTF-8）
+# 戦略・銘柄・コストはここで管理する。コードを触らずに調整できる。
+# ※ 実際の取引コストはブローカー次第。ここの値は「やや保守的な仮置き」。
+# =====================================================================
+
+# ペーパー運用の開始日。この日以降が「前向き（フォワード）検証」の期間になる。
+# 開始日を後から変えると成績が書き換わるので、運用開始後は触らない。
+paper_start: "2026-12-07"
+
+# 取得する履歴の長さ（インジケータのウォームアップ用）。yfinanceのperiod形式。
+history_period: "3y"
+
+# アラート閾値
+alerts:
+  sleeve_drawdown_pct: 10      # 戦略×銘柄のピークからの下落がこの%以上で警告
+  daily_move_pct: 5            # 直近1日の損益がこの%以上動いたら警告（戦略のみ）
+  max_failed_symbol_ratio: 0.5 # データ取得に失敗した銘柄の割合がこれを超えたら異常終了(→GitHubが失敗通知)
+
+# 市場ごとの設定
+#   cost_bps       : 片道コスト（手数料+スプレッド+スリッページ）。100bps = 1%
+#   allow_short    : 売り（ショート）を許可するか
+#   stale_days     : 最終データがこの日数より古いと警告
+#   drop_today_bar : 未確定の当日足を捨てるか（24時間市場のFX/暗号資産はtrue）
+#   calendar       : business=平日のみ / all=毎日（合成データ生成用）
+markets:
+  jp_stock:
+    label: 日本株
+    cost_bps: 15
+    allow_short: false
+    stale_days: 6
+    drop_today_bar: false
+    calendar: business
+  us_stock:
+    label: 米国株
+    cost_bps: 10
+    allow_short: false
+    stale_days: 6
+    drop_today_bar: false
+    calendar: business
+  fx:
+    label: FX
+    cost_bps: 5
+    allow_short: true
+    stale_days: 5
+    drop_today_bar: true
+    calendar: business
+  crypto:
+    label: 暗号資産
+    cost_bps: 30
+    allow_short: false
+    stale_days: 3
+    drop_today_bar: true
+    calendar: all
+
+# 対象銘柄（Yahoo Financeのティッカー形式）。取得できない銘柄は
+# データ健全性の表に理由が出るので、その場合は差し替える。
+universe:
+  jp_stock:
+    - {symbol: "1321.T", name: "日経225連動ETF"}
+    - {symbol: "1306.T", name: "TOPIX連動ETF"}
+    - {symbol: "7203.T", name: "トヨタ自動車"}
+    - {symbol: "6758.T", name: "ソニーグループ"}
+    - {symbol: "8306.T", name: "三菱UFJ FG"}
+  us_stock:
+    - {symbol: "SPY",  name: "S&P500 ETF"}
+    - {symbol: "QQQ",  name: "NASDAQ100 ETF"}
+    - {symbol: "AAPL", name: "Apple"}
+    - {symbol: "MSFT", name: "Microsoft"}
+  fx:
+    - {symbol: "USDJPY=X", name: "米ドル/円"}
+    - {symbol: "EURUSD=X", name: "ユーロ/米ドル"}
+    - {symbol: "EURJPY=X", name: "ユーロ/円"}
+    - {symbol: "AUDJPY=X", name: "豪ドル/円"}
+  crypto:
+    - {symbol: "BTC-USD", name: "ビットコイン"}
+    - {symbol: "ETH-USD", name: "イーサリアム"}
+
+# 戦略（各銘柄ごとに独立した仮想口座＝sleeveとして動く）。
+# benchmark: true は比較用の基準。アラート対象外。
+strategies:
+  - name: buy_and_hold
+    benchmark: true
+    params: {}
+  - name: sma_trend
+    benchmark: false
+    params: {window: 100}

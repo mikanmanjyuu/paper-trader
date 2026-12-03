@@ -1,0 +1,151 @@
+"""価格データの取得・キャッシュ・健全性チェック。
+
+データ源は無料のYahoo Finance（yfinance、非公式）。仕様変更で止まる可能性があるため、
+取得に失敗したらキャッシュ（data/prices/*.csv）にフォールバックし、その旨を記録する。
+"""
+from __future__ import annotations
+
+import re
+import time
+import zlib
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+COLUMNS = ["Open", "High", "Low", "Close", "Volume"]
+
+
+class DataError(Exception):
+    """データが取得できない・使えないとき。"""
+
+
+@dataclass
+class PriceResult:
+    symbol: str
+    df: pd.DataFrame
+    fetched_ok: bool                      # 今回の取得に成功したか（キャッシュ流用ならFalse）
+    notes: list[str] = field(default_factory=list)
+
+
+def safe_name(symbol: str) -> str:
+    return re.sub(r"[^A-Za-z0-9._-]", "_", symbol)
+
+
+def clean_frame(df: pd.DataFrame) -> pd.DataFrame:
+    """列・日付・異常値を整える。"""
+    missing = [c for c in COLUMNS if c not in df.columns]
+    if missing:
+        raise DataError(f"列が足りません: {missing}")
+    out = df[COLUMNS].copy()
+    idx = pd.to_datetime(out.index)
+    if getattr(idx, "tz", None) is not None:
+        idx = idx.tz_localize(None)
+    out.index = idx.normalize()
+    out.index.name = "Date"
+    out = out[~out.index.duplicated(keep="last")].sort_index()
+    for c in ["Open", "High", "Low", "Close"]:
+        out.loc[out[c] <= 0, c] = np.nan
+    return out.dropna(subset=["Open", "Close"])
+
+
+def fetch_yahoo(symbol: str, period: str, retries: int = 3) -> pd.DataFrame:
+    import yfinance as yf  # 合成/キャッシュモードでは不要なので関数内で読む
+
+    last_err = "unknown"
+    for i in range(retries):
+        try:
+            raw = yf.Ticker(symbol).history(period=period, interval="1d", auto_adjust=True)
+            if raw is not None and len(raw) > 0:
+                return clean_frame(raw)
+            last_err = "空のデータが返りました"
+        except Exception as e:  # yfinanceは多様な例外を出すので広めに捕捉
+            last_err = repr(e)
+        print(f"  [retry {i + 1}/{retries}] {symbol}: {last_err}", flush=True)
+        time.sleep(2 * (i + 1))
+    raise DataError(f"{symbol}: 取得失敗（{last_err}）")
+
+
+def load_cache(path: Path) -> pd.DataFrame | None:
+    if not path.exists():
+        return None
+    df = pd.read_csv(path, index_col=0, parse_dates=True)
+    return clean_frame(df)
+
+
+def save_cache(path: Path, df: pd.DataFrame) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(path, encoding="utf-8")
+
+
+def synthetic_prices(symbol: str, end: pd.Timestamp, calendar: str, days: int = 900) -> pd.DataFrame:
+    """動作確認用の乱数データ（銘柄名から固定シード→毎回同じ）。実データではない。"""
+    rng = np.random.default_rng(zlib.crc32(symbol.encode()))
+    idx = pd.date_range(end=end, periods=days, freq="B" if calendar == "business" else "D")
+    ret = rng.normal(0.0003, 0.012, size=len(idx))
+    close = 100.0 * np.exp(np.cumsum(ret))
+    open_ = np.roll(close, 1) * (1.0 + rng.normal(0, 0.003, size=len(idx)))
+    open_[0] = close[0]
+    high = np.maximum(open_, close) * 1.003
+    low = np.minimum(open_, close) * 0.997
+    return pd.DataFrame(
+        {"Open": open_, "High": high, "Low": low, "Close": close, "Volume": 1_000_000.0}, index=idx
+    ).rename_axis("Date")
+
+
+def get_prices(
+    symbol: str,
+    market_cfg: dict,
+    period: str,
+    mode: str,
+    cache_dir: Path,
+    today: pd.Timestamp,
+) -> PriceResult:
+    """mode: live=取得+キャッシュ更新 / cache=キャッシュのみ / synthetic=乱数データ"""
+    path = cache_dir / f"{safe_name(symbol)}.csv"
+    notes: list[str] = []
+    fetched_ok = True
+
+    if mode == "synthetic":
+        df = synthetic_prices(symbol, today - pd.Timedelta(days=1), market_cfg["calendar"])
+    elif mode == "cache":
+        df = load_cache(path)
+        if df is None:
+            raise DataError(f"{symbol}: キャッシュがありません")
+    else:
+        cached = load_cache(path)
+        try:
+            fresh = fetch_yahoo(symbol, period)
+            df = fresh if cached is None else clean_frame(pd.concat([cached[~cached.index.isin(fresh.index)], fresh]))
+            save_cache(path, df)
+        except DataError as e:
+            if cached is None:
+                raise
+            df, fetched_ok = cached, False
+            notes.append(f"取得失敗のためキャッシュを使用（{e}）")
+
+    # 24時間市場（FX/暗号資産）の未確定の当日足は、先読み・ブレを避けるため捨てる。
+    if market_cfg.get("drop_today_bar"):
+        n0 = len(df)
+        df = df[df.index < today]
+        if len(df) < n0:
+            notes.append("未確定の当日足を除外")
+    return PriceResult(symbol=symbol, df=df, fetched_ok=fetched_ok, notes=notes)
+
+
+def check_frame(df: pd.DataFrame, market_cfg: dict, today: pd.Timestamp, min_rows: int = 250) -> list[str]:
+    """データの健全性チェック。問題の説明文のリストを返す（空なら正常）。"""
+    issues: list[str] = []
+    if df.empty:
+        return ["データが空です"]
+    if len(df) < min_rows:
+        issues.append(f"履歴が短い（{len(df)}行 < {min_rows}行）")
+    age = (today - df.index[-1]).days
+    if age > market_cfg["stale_days"]:
+        issues.append(f"データが古い（最終 {df.index[-1].date()}、{age}日前）")
+    jumps = df["Close"].pct_change().abs()
+    if (jumps > 0.4).any():
+        d = jumps.idxmax().date()
+        issues.append(f"1日で40%超の変動あり（{d}）。分割・データ異常の可能性")
+    return issues

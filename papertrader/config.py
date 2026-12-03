@@ -1,0 +1,48 @@
+"""設定ファイルの読み込みと検証。"""
+from __future__ import annotations
+
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+
+REQUIRED_MARKET_KEYS = ("label", "cost_bps", "allow_short", "stale_days", "drop_today_bar", "calendar")
+
+
+class ConfigError(Exception):
+    """設定の誤り。メッセージに原因を書く（診断用）。"""
+
+
+def load_config(path: str | Path | None = None) -> dict:
+    p = Path(path) if path else ROOT / "config" / "config.yaml"
+    with open(p, encoding="utf-8") as f:
+        cfg = yaml.safe_load(f)
+    validate(cfg)
+    return cfg
+
+
+def validate(cfg: dict) -> None:
+    from .strategies import STRATEGIES  # 循環import回避のため関数内で読む
+
+    for key in ("paper_start", "history_period", "alerts", "markets", "universe", "strategies"):
+        if key not in cfg:
+            raise ConfigError(f"config.yaml に '{key}' がありません")
+
+    for name, m in cfg["markets"].items():
+        for k in REQUIRED_MARKET_KEYS:
+            if k not in m:
+                raise ConfigError(f"markets.{name} に '{k}' がありません")
+        if m["calendar"] not in ("business", "all"):
+            raise ConfigError(f"markets.{name}.calendar は business か all にしてください")
+
+    for market, items in cfg["universe"].items():
+        if market not in cfg["markets"]:
+            raise ConfigError(f"universe の市場 '{market}' が markets に定義されていません")
+        for it in items:
+            if "symbol" not in it:
+                raise ConfigError(f"universe.{market} に symbol のない項目があります")
+
+    for s in cfg["strategies"]:
+        if s["name"] not in STRATEGIES:
+            raise ConfigError(f"未登録の戦略: {s['name']}（登録済み: {sorted(STRATEGIES)}）")

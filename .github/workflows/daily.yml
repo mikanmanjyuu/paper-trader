@@ -1,0 +1,52 @@
+# 毎日 07:37 JST（= 22:37 UTC）にペーパートレードを実行し、結果をリポジトリにコミットする。
+# 22:37 UTCの時点で、日本株(前日)・米国株(前日)の日足は確定済み。FX/暗号資産は当日足を除外して使う。
+# GitHub Actionsのcronは混雑で数分〜数十分遅れることがある（日足戦略なら影響なし）。
+name: Daily paper trade
+
+on:
+  schedule:
+    - cron: "37 22 * * *"
+  workflow_dispatch: {}   # 手動実行ボタン用
+
+permissions:
+  contents: write         # 結果をコミットするために必要
+
+concurrency:
+  group: paper-trade
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Self-check (tests)
+        run: python -m tests.test_engine
+
+      - name: Run daily paper trade
+        run: python -m papertrader.run_daily
+
+      # 上の実行が異常終了(終了コード2)でも、レポートは保存する（原因調査のため）
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data reports
+          if git diff --cached --quiet; then
+            echo "変更なし"
+          else
+            git commit -m "daily update $(date -u +%F)"
+            git pull --rebase
+            git push
+          fi

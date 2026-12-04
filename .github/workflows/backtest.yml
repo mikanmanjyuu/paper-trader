@@ -1,0 +1,59 @@
+# 過去データ検証（手動実行）。Actionsタブ → Backtest → Run workflow。
+# 通常は「reveal_holdout」をオフのまま実行する。確認用期間は、最終判断のときだけオンにする
+# （オンにすると実行履歴が data/backtest/holdout_log.csv に残る）。
+name: Backtest
+
+on:
+  workflow_dispatch:
+    inputs:
+      reveal_holdout:
+        description: "確認用期間も表示する（最終判断のときだけ。履歴が残ります）"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Self-check (tests)
+        run: python -m tests.test_engine
+
+      - name: Run backtest (design period only)
+        if: ${{ !inputs.reveal_holdout }}
+        run: python -m papertrader.backtest
+
+      - name: Run backtest (reveal holdout)
+        if: ${{ inputs.reveal_holdout }}
+        run: python -m papertrader.backtest --reveal-holdout
+
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/backtest data/backtest_prices reports/backtest
+          if git diff --cached --quiet; then
+            echo "変更なし"
+          else
+            git commit -m "backtest update $(date -u +%F)"
+            git pull --rebase
+            git push
+          fi

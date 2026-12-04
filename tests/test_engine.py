@@ -10,7 +10,8 @@ from papertrader.config import load_config
 from papertrader.data import repair_unadjusted_splits
 from papertrader.engine import simulate
 from papertrader.run_daily import run
-from papertrader.strategies import sma_trend
+from papertrader.strategies import sma_trend, donchian_breakout, rsi_reversion, monthly_momentum, _rsi
+from papertrader.backtest import judge_symbol, slice_metrics
 
 
 def _flat(n=10, price=100.0):
@@ -73,6 +74,72 @@ def test_split_repair_ignores_normal_moves():
     df = pd.DataFrame({"Open": close, "High": close, "Low": close, "Close": close, "Volume": 1.0}, index=idx)
     fixed, notes = repair_unadjusted_splits(df)
     assert notes == [] and np.allclose(fixed["Close"], close)
+
+
+def _trend_df(n=200, slope=0.5, start=100.0):
+    idx = pd.bdate_range("2026-01-05", periods=n)
+    close = start + slope * np.arange(n)
+    return pd.DataFrame({"Open": close, "High": close + 0.1, "Low": close - 0.1, "Close": close, "Volume": 1.0}, index=idx)
+
+
+def test_donchian_enters_on_breakout_and_has_no_lookahead():
+    df = _trend_df()
+    sig = donchian_breakout(df, entry=20, exit=10)
+    assert (sig.iloc[:20] == 0).all()               # 助走期間は待機
+    assert sig.iloc[40] == 1.0                      # 上昇トレンドでは買い
+    # 最終日だけ大きく上げても、その日のシグナルが過去へ影響しない（途中の値は同じ）
+    df2 = df.copy()
+    df2.iloc[-1, df2.columns.get_loc("Close")] += 1000
+    sig2 = donchian_breakout(df2, entry=20, exit=10)
+    assert (sig.iloc[:-1] == sig2.iloc[:-1]).all()
+
+
+def test_rsi_range_and_reversion_entry():
+    idx = pd.bdate_range("2026-01-05", periods=80)
+    close = np.concatenate([np.linspace(100, 100, 30), np.linspace(100, 70, 20), np.linspace(70, 90, 30)])
+    df = pd.DataFrame({"Open": close, "High": close, "Low": close, "Close": close, "Volume": 1.0}, index=idx)
+    r = _rsi(df["Close"], 14).dropna()
+    assert ((r >= 0) & (r <= 100)).all()
+    sig = rsi_reversion(df)
+    assert (sig == 1.0).any()                       # 急落後の売られすぎで買いが入る
+
+
+def test_monthly_momentum_changes_only_at_month_end():
+    df = _trend_df(n=400)
+    sig = monthly_momentum(df, lookback=100)
+    month = df.index.to_period("M")
+    changed = sig.diff().fillna(0) != 0
+    for i in np.where(changed.to_numpy())[0]:
+        assert month[i] != month[i + 1]              # 変化があるのは月末の行だけ
+    assert sig.iloc[-1] == 1.0                      # 上昇トレンドでは買い
+
+
+def test_simulate_end_param():
+    df = _flat(n=10)
+    sig = pd.Series(1.0, index=df.index)
+    curve, _ = simulate(df, sig, df.index[0], cost_bps=0, allow_short=False, end=df.index[4])
+    assert len(curve) == 5
+
+
+def test_judge_symbol_rules():
+    crit = {"min_pass_ratio": 0.5, "max_cagr_gap_pct": 2.0, "max_dd_ratio": 0.7, "max_trades_per_year": 24}
+    bh = {"cagr": 0.10, "max_dd": -0.30}
+    good = {"cagr": 0.09, "max_dd": -0.15, "trades_per_year": 10}   # 差-1%以内、DD半分 → A通過
+    up = {"total": 0.1}
+    assert judge_symbol(good, bh, up, up, crit) == {"a": True, "b": True, "c": True, "gap": good["cagr"] - bh["cagr"], "dd_ratio": 0.5}
+    bad_dd = {"cagr": 0.09, "max_dd": -0.28, "trades_per_year": 10}  # DDが大きい → A不通過
+    assert judge_symbol(bad_dd, bh, up, up, crit)["a"] is False
+    busy = {"cagr": 0.2, "max_dd": -0.1, "trades_per_year": 50}      # 取引多すぎ → C不通過
+    assert judge_symbol(busy, bh, up, up, crit)["c"] is False
+    assert judge_symbol(good, bh, up, {"total": -0.01}, crit)["b"] is False   # 後半マイナス → B不通過
+
+
+def test_slice_metrics_rebases_to_period_start():
+    df = _flat(n=10, price=100.0)
+    sig = pd.Series(1.0, index=df.index)
+    curve, trades = simulate(df, sig, df.index[0], cost_bps=0, allow_short=False)
+    m = slice_metrics(curve, trades, df.index[5], df.index[9])
+    assert abs(m["total"]) < 1e-12 and m["n_trades"] == 0
 
 
 def test_end_to_end_synthetic():

@@ -127,6 +127,7 @@ def get_prices(
     mode: str,
     cache_dir: Path,
     today: pd.Timestamp,
+    synthetic_days: int = 900,
 ) -> PriceResult:
     """mode: live=取得+キャッシュ更新 / cache=キャッシュのみ / synthetic=乱数データ"""
     path = cache_dir / f"{safe_name(symbol)}.csv"
@@ -134,7 +135,7 @@ def get_prices(
     fetched_ok = True
 
     if mode == "synthetic":
-        df = synthetic_prices(symbol, today - pd.Timedelta(days=1), market_cfg["calendar"])
+        df = synthetic_prices(symbol, today - pd.Timedelta(days=1), market_cfg["calendar"], days=synthetic_days)
     elif mode == "cache":
         df = load_cache(path)
         if df is None:

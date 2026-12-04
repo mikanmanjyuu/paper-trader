@@ -56,7 +56,8 @@ def run(cfg: dict, mode: str, data_dir: Path, reports_dir: Path, now: datetime) 
 
             for strat in cfg["strategies"]:
                 signal = STRATEGIES[strat["name"]](pr.df, **strat.get("params", {}))
-                curve, trades = simulate(pr.df, signal, cfg["paper_start"], mcfg["cost_bps"], mcfg["allow_short"])
+                start = strat.get("start", cfg["paper_start"])  # 戦略ごとの前向き検証の開始日
+                curve, trades = simulate(pr.df, signal, start, mcfg["cost_bps"], mcfg["allow_short"])
                 res = SleeveResult(market, sym, name, strat["name"], bool(strat.get("benchmark")), curve, trades)
                 results.append(res)
 

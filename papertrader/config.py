@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pandas as pd
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,3 +47,17 @@ def validate(cfg: dict) -> None:
     for s in cfg["strategies"]:
         if s["name"] not in STRATEGIES:
             raise ConfigError(f"未登録の戦略: {s['name']}（登録済み: {sorted(STRATEGIES)}）")
+        if "start" in s:
+            try:
+                pd.Timestamp(s["start"])
+            except Exception as e:
+                raise ConfigError(f"戦略 {s['name']} の start が日付として読めません: {s['start']}") from e
+
+    bt = cfg.get("backtest")
+    if bt is not None:
+        for key in ("history_period", "warmup_bars", "holdout_start", "criteria"):
+            if key not in bt:
+                raise ConfigError(f"backtest に '{key}' がありません")
+        for key in ("min_pass_ratio", "max_cagr_gap_pct", "max_dd_ratio", "max_trades_per_year"):
+            if key not in bt["criteria"]:
+                raise ConfigError(f"backtest.criteria に '{key}' がありません")

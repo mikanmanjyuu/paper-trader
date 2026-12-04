@@ -3,14 +3,13 @@
 - シグナルは「日付dの終値」までで決まり、約定は「翌営業日の始値」。
 - 約定時に |ポジション変化| × コスト を差し引く（手数料・スプレッド・スリッページ込み）。
 - 資産は 1.0 から開始し、倍率で追跡する（通貨の違いを気にしない）。
-- 毎回 paper_start から全期間を再計算（リプレイ）する。
+- 毎回 start から全期間を再計算（リプレイ）する。
   → GitHub Actionsの実行が1日抜けても、次回に自動で追いつく。
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
 
-import numpy as np
 import pandas as pd
 
 
@@ -31,6 +30,7 @@ def simulate(
     start: str | pd.Timestamp,
     cost_bps: float,
     allow_short: bool,
+    end: str | pd.Timestamp | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     sig = signal.reindex(df.index).fillna(0.0).clip(-1.0, 1.0)
     if not allow_short:
@@ -41,10 +41,14 @@ def simulate(
     prev_close = df["Close"].shift(1)
     cost_rate = cost_bps / 10000.0
 
+    mask = df.index >= pd.Timestamp(start)
+    if end is not None:
+        mask &= df.index <= pd.Timestamp(end)
+
     p_old = 0.0
     eq = 1.0
     rows, trades = [], []
-    for d in df.index[df.index >= pd.Timestamp(start)]:
+    for d in df.index[mask]:
         o = float(df.at[d, "Open"])
         c = float(df.at[d, "Close"])
         pc = prev_close.at[d]

@@ -48,7 +48,7 @@ def build_report(
     active = [(r, s) for r, s in sums if s["days"] > 0]
     if not active:
         a("## 成績")
-        a(f"まだ開始日（{start.date()}）以降のデータがありません。開始日の翌営業日から成績が出ます。")
+        a("まだ開始日以降のデータがありません。開始日の翌営業日から成績が出ます。")
         a("")
     else:
         a("## サマリー（市場×戦略、銘柄の平均）")
@@ -85,7 +85,7 @@ def build_report(
 
     a("## 戦略の説明")
     for s in cfg["strategies"]:
-        a(f"- `{s['name']}`: {DESCRIPTIONS.get(s['name'], '')}　params={s.get('params', {})}")
+        a(f"- `{s['name']}`: {DESCRIPTIONS.get(s['name'], '')}　params={s.get('params', {})}　開始日={s.get('start', cfg['paper_start'])}")
     a("")
     a("> 本レポートは検証用の仮想売買の結果です。投資助言ではなく、将来の成果を保証しません。")
     a("")

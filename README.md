@@ -15,11 +15,19 @@
 - `data/snapshots.csv` … 追記専用の記録（その日に初めて見えた値。後から書き換わらない）
 - `data/trades.csv` / `data/equity_curves.csv` … 取引ログ・損益曲線（毎回再計算）
 
+## 過去データ検証（Backtest）
+- Actionsタブ → **Backtest** → Run workflow で手動実行（10年分の無料データで検証）
+- 結果は `reports/backtest/latest.md`。市場×戦略ごとに「候補入り／見送り」を判定します
+- 履歴は「設計用期間」と「確認用期間（`holdout_start` 以降）」に分け、通常は設計用期間だけを見ます
+- 確認用期間は、最終判断のときだけ `reveal_holdout` をオンにして見ます（見た履歴は `data/backtest/holdout_log.csv` に残る）
+- 「候補入り」は前向きペーパー運用に進める資格であり、実資金の根拠ではありません
+
 ## 構成
 - `config/config.yaml` … 開始日・銘柄・コスト・戦略・アラート閾値
 - `papertrader/` … データ取得、戦略、約定エンジン、レポート
 - `tests/` … 自己検査（`python -m tests.test_engine`）
-- `.github/workflows/daily.yml` … 定期実行の定義
+- `.github/workflows/daily.yml` … 毎日の定期実行
+- `.github/workflows/backtest.yml` … 過去データ検証（手動実行）
 
 ## ローカルで試す（任意）
 ```
@@ -32,7 +40,8 @@ python -m papertrader.run_daily --mode synthetic --data-dir /tmp/d --reports-dir
 ## 設計上のルール
 - 先読み禁止：d日の終値で決めたシグナルは、d+1日の始値で約定
 - 毎回 `paper_start` から全期間を再計算するため、実行が1日抜けても次回に追いつく
-- `paper_start` と戦略パラメータは、運用開始後に変えない（変えるなら新バージョンとして記録）
+- `paper_start` と戦略パラメータは、運用開始後に変えない（変えるなら別名の戦略として追加し、`start` に追加日より後の日付を入れる）
+- 戦略のパラメータは一般的な値で固定し、過去データに合わせた最適化はしない
 - 秘密情報（APIキー等）は絶対にコミットしない。実資金運用の段階では GitHub Secrets を使い、コードは非公開リポジトリに移す
 
 ## 既知の注意点

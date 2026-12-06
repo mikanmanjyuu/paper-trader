@@ -1,0 +1,7 @@
+bar_date,market,symbol,strategy,position,equity,recorded_at_utc
+2026-12-05,fx,EURJPY=X,buy_and_hold,1.0,0.9995,2026-12-06T03:27
+2026-12-05,fx,EURJPY=X,sma_trend,-1.0,0.9995,2026-12-06T03:27
+2026-12-05,crypto,BTC-USD,buy_and_hold,1.0,0.9703385777126364,2026-12-06T03:27
+2026-12-05,crypto,BTC-USD,sma_trend,0.0,1.0,2026-12-06T03:27
+2026-12-05,crypto,ETH-USD,buy_and_hold,1.0,0.9837249850705037,2026-12-06T03:27
+2026-12-05,crypto,ETH-USD,sma_trend,0.0,1.0,2026-12-06T03:27

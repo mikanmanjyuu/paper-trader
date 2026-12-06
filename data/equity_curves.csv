@@ -1,0 +1,7 @@
+market,symbol,strategy,date,position,equity,day_return,cost
+fx,EURJPY=X,buy_and_hold,2026-12-05,1.0,0.9995,-0.0004999999999999449,0.0005
+fx,EURJPY=X,sma_trend,2026-12-05,-1.0,0.9995,-0.0004999999999999449,0.0005
+crypto,BTC-USD,buy_and_hold,2026-12-05,1.0,0.9703385777126364,-0.02966142228736357,0.003
+crypto,BTC-USD,sma_trend,2026-12-05,0.0,1.0,0.0,0.0
+crypto,ETH-USD,buy_and_hold,2026-12-05,1.0,0.9837249850705037,-0.016275014929496345,0.003
+crypto,ETH-USD,sma_trend,2026-12-05,0.0,1.0,0.0,0.0

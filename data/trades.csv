@@ -1,5 +1,13 @@
 market,symbol,strategy,date,from_pos,to_pos,price,cost
+jp_stock,1321.T,buy_and_hold,2026-12-07,0.0,1.0,629.0999755859375,0.0015
+jp_stock,1321.T,sma_trend,2026-12-07,0.0,1.0,629.0999755859375,0.0015
+jp_stock,1306.T,buy_and_hold,2026-12-07,0.0,1.0,413.6000061035156,0.0015
+jp_stock,7203.T,buy_and_hold,2026-12-07,0.0,1.0,3500.0,0.0015
+jp_stock,7203.T,sma_trend,2026-12-07,0.0,1.0,3500.0,0.0015
+jp_stock,6758.T,buy_and_hold,2026-12-07,0.0,1.0,4248.0,0.0015
+jp_stock,6758.T,sma_trend,2026-12-07,0.0,1.0,4248.0,0.0015
+jp_stock,8306.T,buy_and_hold,2026-12-07,0.0,1.0,3285.0,0.0015
 fx,EURJPY=X,buy_and_hold,2026-12-05,0.0,1.0,173.25,0.0005
 fx,EURJPY=X,sma_trend,2026-12-05,0.0,-1.0,173.25,0.0005
-crypto,BTC-USD,buy_and_hold,2026-12-05,0.0,1.0,45419.41015625,0.003
-crypto,ETH-USD,buy_and_hold,2026-12-05,0.0,1.0,1413.0953369140625,0.003
+crypto,BTC-USD,buy_and_hold,2026-12-05,0.0,1.0,45358.2890625,0.003
+crypto,ETH-USD,buy_and_hold,2026-12-05,0.0,1.0,1412.350341796875,0.003

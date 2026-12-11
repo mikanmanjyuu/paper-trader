@@ -11,6 +11,7 @@ jp_stock,7203.T,monthly_momentum,2026-12-08,0.0,1.0,3489.0,0.0015
 jp_stock,6758.T,buy_and_hold,2026-12-07,0.0,1.0,4248.0,0.0015
 jp_stock,6758.T,sma_trend,2026-12-07,0.0,1.0,4248.0,0.0015
 jp_stock,6758.T,donchian_breakout,2026-12-08,0.0,1.0,4237.0,0.0015
+jp_stock,6758.T,donchian_breakout,2026-12-11,1.0,0.0,4091.0,0.0015
 jp_stock,8306.T,buy_and_hold,2026-12-07,0.0,1.0,3285.0,0.0015
 jp_stock,8306.T,monthly_momentum,2026-12-08,0.0,1.0,3195.0,0.0015
 us_stock,SPY,buy_and_hold,2026-12-07,0.0,1.0,724.8599853515625,0.001

@@ -53,17 +53,66 @@ def clean_frame(df: pd.DataFrame) -> pd.DataFrame:
 # 分割比率の候補（1口→k口）。yfinanceが分割の調整を漏らしたときの検出に使う。
 KNOWN_SPLIT_RATIOS = [2, 3, 4, 5, 10, 20, 50, 100, 200, 500, 1000]
 
+# 単位異常（一時的に価格が 1/k になり、数日後に元へ戻る）の候補。10のべき乗のみ。
+# 2倍・3倍などの一時的な動きは、実際の急落→急騰と区別できないので対象にしない。
+KNOWN_BLIP_FACTORS = [10, 100, 1000]
+MAX_BLIP_BARS = 10      # 異常が続く最大バー数（これを超えて続くなら、分割として扱う）
+
+
+def _match_factor(k: float, candidates: list[int], tol: float) -> int | None:
+    """k に最も近い候補を返す。誤差が tol を超えるなら None。"""
+    best = min(candidates, key=lambda x: abs(x - k) / x)
+    return best if abs(best - k) / best <= tol else None
+
+
+def repair_unit_blips(df: pd.DataFrame, tol: float = 0.06, max_bars: int = MAX_BLIP_BARS) -> tuple[pd.DataFrame, list[str]]:
+    """一時的な単位異常（価格が1/kになり、max_bars日以内に元の水準へ戻る）を補正する。
+
+    背景: Yahooのデータには、数日だけ価格が1/10や1/100になる不良バーが混ざることがある。
+    これを「分割」と誤認すると、それ以前の全履歴が1/kに書き換わり、後の正常な価格との間に
+    偽の大幅上昇ができてしまう（移動平均・モメンタム等のシグナルが壊れる）。
+
+    判定: 「始値/前日終値」が 1/k（k=10,100,1000、誤差tol以内）まで急落し、max_bars日以内に
+    同じkで急騰して戻るなら、その区間は不良バーとみなして価格をk倍、出来高を1/kにする。
+    戻りが見つからなければ何もしない（→ 本物の分割として repair_unadjusted_splits が扱う）。
+    """
+    out = df.copy()
+    notes: list[str] = []
+    ratio = (out["Open"] / out["Close"].shift(1)).to_numpy()
+    n = len(out)
+    i = 1
+    while i < n:
+        r = ratio[i]
+        if np.isfinite(r) and 0 < r <= 0.6:
+            k = _match_factor(1.0 / r, KNOWN_BLIP_FACTORS, tol)
+            if k is not None:
+                for j in range(i + 1, min(i + 1 + max_bars, n)):
+                    rj = ratio[j]
+                    if np.isfinite(rj) and rj >= 1.0 / 0.6:
+                        if _match_factor(rj, KNOWN_BLIP_FACTORS, tol) == k:
+                            rows = out.index[i:j]
+                            for c in ["Open", "High", "Low", "Close"]:
+                                out.loc[rows, c] = out.loc[rows, c] * k
+                            out.loc[rows, "Volume"] = out.loc[rows, "Volume"] / k
+                            notes.append(f"単位異常の一時的な価格を補正（{rows[0].date()}〜{rows[-1].date()}、1/{k}）")
+                            i = j
+                        break          # 最初の大きな急騰で判定を打ち切る（kが違えば異常とみなさない）
+        i += 1
+    return out, notes
+
 
 def repair_unadjusted_splits(df: pd.DataFrame, tol: float = 0.06) -> tuple[pd.DataFrame, list[str]]:
     """分割が価格に反映されていない履歴を補正する（順分割のみ）。
 
-    判定: 前日終値→当日始値の比が 1/k（kは上の候補、誤差tol以内）なら分割とみなし、
+    手順: まず repair_unit_blips で「一時的な単位異常」を直す。そのうえで、
+    前日終値→当日始値の比が 1/k（kは上の候補、誤差tol以内）なら分割とみなし、
     それ以前の価格を k で割り、出来高を k 倍する。補正した内容は notes に残す。
     ※ 実際の暴落で価格が1/2以下になるケースを誤検出しうるため、株式市場のみで使う。
+    ※ 分割直後でまだ「戻らないこと」を確認できない最新バーは、分割として扱う。
+       不良バーだった場合は、後日データが戻った時点で毎回の再計算により自動的に取り消される。
     """
-    notes: list[str] = []
-    ratio = df["Open"] / df["Close"].shift(1)
-    out = df.copy()
+    out, notes = repair_unit_blips(df, tol=tol)
+    ratio = out["Open"] / out["Close"].shift(1)
     for d, r in ratio[ratio <= 0.6].items():
         k = 1.0 / r
         best = min(KNOWN_SPLIT_RATIOS, key=lambda x: abs(x - k) / x)

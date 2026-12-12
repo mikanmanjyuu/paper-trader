@@ -23,7 +23,7 @@ import pandas as pd
 from .config import ROOT, load_config
 from .data import DataError, get_prices, check_frame
 from .engine import simulate
-from .strategies import DESCRIPTIONS, STRATEGIES, buy_and_hold
+from .strategies import DESCRIPTIONS, LEDGER_KINDS, STRATEGIES, buy_and_hold
 
 MIN_DESIGN_YEARS = 3.0   # 設計用期間がこれより短い銘柄は判定しない
 
@@ -75,7 +75,9 @@ def run_backtest(cfg: dict, mode: str, data_dir: Path, reports_dir: Path, now: d
     run_ts = pd.Timestamp(now.replace(tzinfo=None))
     holdout_start = pd.Timestamp(bt["holdout_start"])
     design_end = holdout_start - pd.Timedelta(days=1)
-    strategies = [s for s in cfg["strategies"] if not s.get("benchmark")]
+    # 比較用の基準と、過去データで再計算できない戦略（判断台帳アーム）は検証対象外
+    strategies = [s for s in cfg["strategies"]
+                  if not s.get("benchmark") and s.get("kind", s["name"]) not in LEDGER_KINDS]
 
     rows: list[dict] = []     # 銘柄×戦略の結果
     holdout_rows: list[dict] = []
@@ -109,7 +111,7 @@ def run_backtest(cfg: dict, mode: str, data_dir: Path, reports_dir: Path, now: d
             bh_h = slice_metrics(bh_curve, bh_tr, holdout_start, end_all) if reveal_holdout else None
 
             for st in strategies:
-                sig = STRATEGIES[st["name"]](df, **st.get("params", {}))
+                sig = STRATEGIES[st.get("kind", st["name"])](df, symbol=sym, arm_id=st["name"], **st.get("params", {}))
                 curve, trades = simulate(df, sig, eval_start, cost, short, end=end_all)
                 full = slice_metrics(curve, trades, eval_start, design_end)
                 h1 = slice_metrics(curve, trades, eval_start, mid)
@@ -240,7 +242,7 @@ def build_backtest_report(cfg, res: pd.DataFrame, holdout_rows, skipped, run_ts,
     a("## 戦略の説明")
     for s in cfg["strategies"]:
         if not s.get("benchmark"):
-            a(f"- `{s['name']}`: {DESCRIPTIONS.get(s['name'], '')}　params={s.get('params', {})}")
+            a(f"- `{s['name']}`: {DESCRIPTIONS.get(s.get('kind', s['name']), '')}　params={s.get('params', {})}")
     a("")
     return "\n".join(L)
 

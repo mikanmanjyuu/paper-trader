@@ -81,6 +81,8 @@ universe:
 
 # 戦略（各銘柄ごとに独立した仮想口座＝sleeveとして動く）。
 #   benchmark: true は比較用の基準。アラート対象外。
+#   kind     : 戦略関数の種類（省略時は name と同じ）。同じ戦略を別設定（別seed等）で並べるときに使う。
+#              name は「アームID」として一意にする。成績・記録はすべて name ごとに残る。
 #   start    : その戦略の前向き検証の開始日（省略時は paper_start）。
 #              戦略を後から追加するときは、追加した日より後の日付にする（既存戦略と成績を混ぜない）。
 #   ※ 運用開始後に params を変えると過去の成績が書き換わる。変えるときは別名の戦略として追加する。
@@ -103,6 +105,19 @@ strategies:
     benchmark: false
     start: "2026-12-08"
     params: {lookback: 252}
+  # ランダム対照：価格を見ずにランダムに持つ。他の戦略が「運だけで出せる成績」を超えているかの目安。
+  - name: random_hold_s1
+    kind: random_hold
+    benchmark: false
+    start: "2026-12-14"
+    params: {p_long: 0.5, p_change: 0.1, seed: 1}
+  # （LLM裁量アームなどは kind: ledger_arm で追加する。判断は data/decisions.csv に追記専用で記録される）
+
+# 期間タグ：成績を「出来事の前／後」に分けて見るための区切り（開始日の昇順）。
+# 区切りを追加するときは、出来事が起きた根拠を確認し、日付と理由をコミットメッセージに残す。
+# 例: - {name: after_quantum_concern, start: "YYYY-MM-DD"}   ← 日付は根拠を確認してから決める
+regimes:
+  - {name: baseline, start: "2026-12-05"}
 
 # 過去データ検証（backtest）の設定。GitHub Actionsの「Backtest」ワークフローで手動実行する。
 backtest:

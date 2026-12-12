@@ -6,6 +6,8 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
+from .regimes import RegimeError, validate_regimes
+
 ROOT = Path(__file__).resolve().parent.parent
 
 REQUIRED_MARKET_KEYS = ("label", "cost_bps", "allow_short", "stale_days", "drop_today_bar", "calendar")
@@ -44,14 +46,26 @@ def validate(cfg: dict) -> None:
             if "symbol" not in it:
                 raise ConfigError(f"universe.{market} に symbol のない項目があります")
 
+    names: set[str] = set()
     for s in cfg["strategies"]:
-        if s["name"] not in STRATEGIES:
-            raise ConfigError(f"未登録の戦略: {s['name']}（登録済み: {sorted(STRATEGIES)}）")
+        if "name" not in s:
+            raise ConfigError("name のない戦略があります")
+        if s["name"] in names:
+            raise ConfigError(f"戦略名（アームID）が重複しています: {s['name']}")
+        names.add(s["name"])
+        kind = s.get("kind", s["name"])   # kind省略時は name がそのまま戦略関数の名前
+        if kind not in STRATEGIES:
+            raise ConfigError(f"未登録の戦略: {kind}（戦略名 {s['name']}、登録済み: {sorted(STRATEGIES)}）")
         if "start" in s:
             try:
                 pd.Timestamp(s["start"])
             except Exception as e:
                 raise ConfigError(f"戦略 {s['name']} の start が日付として読めません: {s['start']}") from e
+
+    try:
+        validate_regimes(cfg.get("regimes"))
+    except RegimeError as e:
+        raise ConfigError(str(e)) from e
 
     bt = cfg.get("backtest")
     if bt is not None:

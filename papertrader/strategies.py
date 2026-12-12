@@ -9,8 +9,12 @@
 """
 from __future__ import annotations
 
+import zlib
+
 import numpy as np
 import pandas as pd
+
+from .ledger import ledger_signal
 
 
 def buy_and_hold(df: pd.DataFrame, **params) -> pd.Series:
@@ -108,13 +112,56 @@ def monthly_momentum(df: pd.DataFrame, lookback: int = 252, **params) -> pd.Seri
     return sig.astype(float)
 
 
+def _hash_unit(seed: int, symbol: str, date: pd.Timestamp, salt: str) -> float:
+    """(seed, 銘柄, 日付, salt) から 0〜1 の疑似乱数を作る。同じ入力なら毎回同じ値（再計算で変わらない）。"""
+    key = f"{seed}|{symbol}|{date.date()}|{salt}"
+    return (zlib.crc32(key.encode()) % 1_000_000) / 1_000_000.0
+
+
+def random_hold(df: pd.DataFrame, symbol: str = "", p_long: float = 0.5, p_change: float = 0.1,
+                seed: int = 0, **params) -> pd.Series:
+    """ランダム対照：価格を見ずに、ランダムなタイミングで持つ／持たないを切り替える。
+
+    - 毎日 p_change の確率で「切り替えの日」になり、その日に確率 p_long で買い（1）、それ以外は待機（0）を引き直す。
+    - 乱数は (seed, 銘柄, 日付) から決まるので、毎回の全期間再計算でも同じ結果になる。
+      ポジションは「直近の切り替えの日の引き直し」で決まるため、履歴の長さが変わっても、
+      最初の切り替えの日以降の値は変わらない（先頭バーは必ず切り替えの日として扱う）。
+    - 用途：他の戦略（LLM裁量など）が「運だけで出せる成績」を超えているかの目安にする。
+      比較対象と取引回数が近くなるよう p_change を合わせる。
+    - symbol は run_daily / backtest が渡す。銘柄ごとに独立した乱数になる。
+    """
+    dates = df.index
+    u_chg = np.array([_hash_unit(seed, symbol, d, "chg") for d in dates])
+    u_dir = np.array([_hash_unit(seed, symbol, d, "dir") for d in dates])
+    event = u_chg < p_change
+    if len(event):
+        event[0] = True
+    drawn = np.where(u_dir < p_long, 1.0, 0.0)
+    return pd.Series(np.where(event, drawn, np.nan), index=dates).ffill().fillna(0.0)
+
+
+def ledger_arm(df: pd.DataFrame, symbol: str = "", arm_id: str = "", ledger: pd.DataFrame | None = None,
+               **params) -> pd.Series:
+    """判断台帳（data/decisions.csv）に記録された目標ポジションをシグナルとして使う。
+
+    価格から再計算できない判断（LLM裁量など）用。台帳の記録は書き換えられないので、
+    毎回の再計算でも過去の成績は変わらない。台帳に記録がなければ 0（待機）。
+    """
+    return ledger_signal(ledger, arm_id, symbol, df.index)
+
+
 STRATEGIES = {
     "buy_and_hold": buy_and_hold,
     "sma_trend": sma_trend,
     "donchian_breakout": donchian_breakout,
     "rsi_reversion": rsi_reversion,
     "monthly_momentum": monthly_momentum,
+    "random_hold": random_hold,
+    "ledger_arm": ledger_arm,
 }
+
+# 過去データで再計算できない戦略（過去データ検証 backtest の対象外）
+LEDGER_KINDS = {"ledger_arm"}
 
 DESCRIPTIONS = {
     "buy_and_hold": "買い持ち（比較用の基準）",
@@ -122,4 +169,6 @@ DESCRIPTIONS = {
     "donchian_breakout": "ブレイクアウト（20日高値更新で買い、10日安値割れで手仕舞い）",
     "rsi_reversion": "短期の平均回帰（RSI14<30で買い、50に戻ったら手仕舞い）",
     "monthly_momentum": "月次モメンタム（月末に過去12か月の騰落がプラスなら買い）",
+    "random_hold": "ランダム対照（価格を見ずにランダムに持つ／持たない。運だけで出せる成績の目安）",
+    "ledger_arm": "判断台帳の記録に従う（LLM裁量など、再計算できない判断用）",
 }

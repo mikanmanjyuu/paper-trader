@@ -85,7 +85,7 @@ def build_report(
 
     a("## 戦略の説明")
     for s in cfg["strategies"]:
-        a(f"- `{s['name']}`: {DESCRIPTIONS.get(s['name'], '')}　params={s.get('params', {})}　開始日={s.get('start', cfg['paper_start'])}")
+        a(f"- `{s['name']}`: {DESCRIPTIONS.get(s.get('kind', s['name']), '')}　params={s.get('params', {})}　開始日={s.get('start', cfg['paper_start'])}")
     a("")
     a("> 本レポートは検証用の仮想売買の結果です。投資助言ではなく、将来の成果を保証しません。")
     a("")

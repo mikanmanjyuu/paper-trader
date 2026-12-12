@@ -19,6 +19,8 @@ import pandas as pd
 from .config import ROOT, load_config
 from .data import DataError, check_frame, get_prices
 from .engine import SleeveResult, simulate, summarize
+from .ledger import read_ledger
+from .regimes import tag_index
 from .report import build_report
 from .strategies import STRATEGIES
 
@@ -30,6 +32,7 @@ def run(cfg: dict, mode: str, data_dir: Path, reports_dir: Path, now: datetime) 
     health: list[dict] = []
     alerts: list[str] = []
     n_total = n_fail = 0
+    ledger = read_ledger(data_dir / "decisions.csv")   # 判断台帳（追記専用。LLM裁量アーム等が読む）
 
     for market, items in cfg["universe"].items():
         mcfg = cfg["markets"][market]
@@ -55,7 +58,10 @@ def run(cfg: dict, mode: str, data_dir: Path, reports_dir: Path, now: datetime) 
                 alerts.append(f"🟡 {sym}: {i}")
 
             for strat in cfg["strategies"]:
-                signal = STRATEGIES[strat["name"]](pr.df, **strat.get("params", {}))
+                kind = strat.get("kind", strat["name"])      # 戦略関数の種類（省略時は name と同じ）
+                # symbol / arm_id / ledger は全戦略に渡す（不要な戦略は **params で受け流す）
+                signal = STRATEGIES[kind](pr.df, symbol=sym, arm_id=strat["name"], ledger=ledger,
+                                          **strat.get("params", {}))
                 start = strat.get("start", cfg["paper_start"])  # 戦略ごとの前向き検証の開始日
                 curve, trades = simulate(pr.df, signal, start, mcfg["cost_bps"], mcfg["allow_short"])
                 res = SleeveResult(market, sym, name, strat["name"], bool(strat.get("benchmark")), curve, trades)
@@ -93,6 +99,8 @@ def _write_outputs(cfg, results, health, alerts, run_ts, mode, data_dir: Path, r
             c.insert(0, "strategy", r.strategy)
             c.insert(0, "symbol", r.symbol)
             c.insert(0, "market", r.market)
+            if cfg.get("regimes"):     # 期間タグ（出来事の前／後で成績を分けて見るため）
+                c["regime"] = tag_index(pd.DatetimeIndex(c["date"]), cfg["regimes"]).to_numpy()
             frames.append(c)
     if frames:
         pd.concat(frames).to_csv(data_dir / "equity_curves.csv", index=False, encoding="utf-8")

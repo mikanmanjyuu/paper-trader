@@ -1,6 +1,5 @@
 market,symbol,strategy,date,from_pos,to_pos,price,cost
 jp_stock,1321.T,buy_and_hold,2026-12-07,0.0,1.0,629.0999755859375,0.0015
-jp_stock,1321.T,sma_trend,2026-12-07,0.0,1.0,629.0999755859375,0.0015
 jp_stock,1321.T,monthly_momentum,2026-12-08,0.0,1.0,612.0999755859375,0.0015
 jp_stock,1306.T,buy_and_hold,2026-12-07,0.0,1.0,413.6000061035156,0.0015
 jp_stock,1306.T,monthly_momentum,2026-12-08,0.0,1.0,404.70001220703125,0.0015
@@ -22,6 +21,7 @@ us_stock,QQQ,monthly_momentum,2026-12-08,0.0,1.0,646.22998046875,0.001
 us_stock,AAPL,buy_and_hold,2026-12-07,0.0,1.0,348.8399963378906,0.001
 us_stock,AAPL,sma_trend,2026-12-07,0.0,1.0,348.8399963378906,0.001
 us_stock,AAPL,donchian_breakout,2026-12-08,0.0,1.0,350.6300048828125,0.001
+us_stock,AAPL,donchian_breakout,2026-12-11,1.0,0.0,341.4200134277344,0.001
 us_stock,AAPL,monthly_momentum,2026-12-08,0.0,1.0,350.6300048828125,0.001
 us_stock,MSFT,buy_and_hold,2026-12-07,0.0,1.0,457.29998779296875,0.001
 us_stock,MSFT,rsi_reversion,2026-12-08,0.0,1.0,461.8900146484375,0.001
@@ -39,6 +39,7 @@ fx,EURJPY=X,buy_and_hold,2026-12-05,0.0,1.0,173.25,0.0005
 fx,EURJPY=X,sma_trend,2026-12-05,0.0,-1.0,173.25,0.0005
 fx,EURJPY=X,donchian_breakout,2026-12-08,0.0,-1.0,174.2550048828125,0.0005
 fx,EURJPY=X,rsi_reversion,2026-12-08,0.0,1.0,174.2550048828125,0.0005
+fx,EURJPY=X,rsi_reversion,2026-12-11,1.0,0.0,173.90499877929688,0.0005
 fx,EURJPY=X,monthly_momentum,2026-12-08,0.0,-1.0,174.2550048828125,0.0005
 fx,AUDJPY=X,buy_and_hold,2026-12-07,0.0,1.0,105.90399932861328,0.0005
 fx,AUDJPY=X,sma_trend,2026-12-07,0.0,-1.0,105.90399932861328,0.0005

@@ -9,7 +9,7 @@
 | 市場 | 戦略 | 期間タグ | 判断数 | 勝率(peers) | 価値 vs ref (bps) | t | 価値 vs peers (bps) | t | 判定 |
 |---|---|---|---|---|---|---|---|---|---|
 | 暗号資産 | buy_and_hold | baseline | 2 | 50% | -427.4 | - | +0.0 | - | 参考（件数不足） |
-| 暗号資産 | rsi_reversion | baseline | 2 | 50% | +91.5 | - | +0.0 | - | 参考（件数不足） |
+| 暗号資産 | rsi_reversion | baseline | 2 | 50% | +66.3 | - | +0.0 | - | 参考（件数不足） |
 | FX | buy_and_hold | baseline | 4 | 33% | - | - | -9.4 | - | 参考（件数不足） |
 | FX | sma_trend | baseline | 4 | 100% | - | - | +76.4 | - | 参考（件数不足） |
 | 日本株 | buy_and_hold | baseline | 5 | 60% | -73.1 | - | +0.0 | +0.0 | 参考（件数不足） |

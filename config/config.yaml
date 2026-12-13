@@ -21,7 +21,11 @@ alerts:
 #   cost_bps       : 片道コスト（手数料+スプレッド+スリッページ）。100bps = 1%
 #   allow_short    : 売り（ショート）を許可するか
 #   stale_days     : 最終データがこの日数より古いと警告
-#   drop_today_bar : 未確定の当日足を捨てるか（24時間市場のFX/暗号資産はtrue）
+#   bar_close      : 日足の終値の時刻（現地時間。tz=タイムゾーン、time=HH:MM、day_offset=足の日付の何日後か、
+#                    settle_minutes=終値から値が落ち着くまでの余裕）。実行時刻にこの時刻（＋余裕）が来ていない足は、
+#                    未確定として使わない（GitHub Actionsの実行が遅れて取引時間中に当たっても、途中の価格を使わないため）
+#   fill_open      : 判断の約定に使う始値の時刻（足の日付の翌暦日、現地時間）。slack_minutes=24時間市場で許容する遅れ
+#   ref_symbol     : 判断単位の評価で使う基準銘柄（universe の中から。無ければ省略）
 #   calendar       : business=平日のみ / all=毎日（合成データ生成用）
 #   fix_splits     : 分割の調整漏れを自動補正するか（株式のみtrue。補正内容はレポートに記録）
 markets:
@@ -30,7 +34,9 @@ markets:
     cost_bps: 15
     allow_short: false
     stale_days: 6
-    drop_today_bar: false
+    bar_close: {tz: Asia/Tokyo, time: "15:00", day_offset: 0, settle_minutes: 60}
+    fill_open: {tz: Asia/Tokyo, time: "09:00", slack_minutes: 0}
+    ref_symbol: "1306.T"
     calendar: business
     fix_splits: true
   us_stock:
@@ -38,7 +44,9 @@ markets:
     cost_bps: 10
     allow_short: false
     stale_days: 6
-    drop_today_bar: false
+    bar_close: {tz: America/New_York, time: "16:00", day_offset: 0, settle_minutes: 60}
+    fill_open: {tz: America/New_York, time: "09:30", slack_minutes: 0}
+    ref_symbol: "SPY"
     calendar: business
     fix_splits: true
   fx:
@@ -46,14 +54,17 @@ markets:
     cost_bps: 5
     allow_short: true
     stale_days: 5
-    drop_today_bar: true
+    bar_close: {tz: UTC, time: "00:00", day_offset: 1, settle_minutes: 0}
+    fill_open: {tz: UTC, time: "00:00", slack_minutes: 60}
     calendar: business
   crypto:
     label: 暗号資産
     cost_bps: 30
     allow_short: false
     stale_days: 3
-    drop_today_bar: true
+    bar_close: {tz: UTC, time: "00:00", day_offset: 1, settle_minutes: 0}
+    fill_open: {tz: UTC, time: "00:00", slack_minutes: 60}
+    ref_symbol: "BTC-USD"
     calendar: all
 
 # 対象銘柄（Yahoo Financeのティッカー形式）。取得できない銘柄は
@@ -118,6 +129,12 @@ strategies:
 # 例: - {name: after_quantum_concern, start: "YYYY-MM-DD"}   ← 日付は根拠を確認してから決める
 regimes:
   - {name: baseline, start: "2026-12-05"}
+
+# 判断単位の評価（reports/evaluation.md）。判断のあと horizon_bars 営業日の結果を基準と比べる。
+# min_n_for_judgement 件未満のうちは「参考」扱いで、採用の判定には使わない。
+evaluation:
+  horizon_bars: 5
+  min_n_for_judgement: 30
 
 # 過去データ検証（backtest）の設定。GitHub Actionsの「Backtest」ワークフローで手動実行する。
 backtest:

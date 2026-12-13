@@ -14,6 +14,12 @@ from papertrader.strategies import sma_trend, donchian_breakout, rsi_reversion, 
 from papertrader.ledger import LedgerError, append_decisions, ledger_signal, read_ledger
 from papertrader.regimes import RegimeError, tag_index, validate_regimes
 from papertrader.backtest import judge_symbol, slice_metrics
+from papertrader.data import get_prices, save_cache
+from papertrader.engine import SleeveResult
+from papertrader.evaluation import build_evaluation_md, score_trades, summarize_scores
+from papertrader.fetchlog import append_fetch_log, read_fetch_log, revisions_section, rows_from_tail, summarize_revisions
+from papertrader.marketclock import (ClockError, bar_close_utc, bar_final_utc, drop_unsettled, earliest_fill_utc,
+                                     fill_deadline_utc, validate_clock)
 
 
 def _flat(n=10, price=100.0):
@@ -350,6 +356,246 @@ def test_end_to_end_with_ledger_arm_and_regime_column():
         other = eq[(eq["strategy"] == "llm_test_arm") & (eq["symbol"] == "QQQ")]
         assert (other["position"] == 0).all()                                      # 記録のない銘柄は待機
         assert (eq[eq["strategy"] == "random_hold_s1"]["position"].isin([0.0, 1.0])).all()
+
+
+# ---------------------------------------------------------------------
+# ステップ2：市場の時計（足の確定時刻・約定時刻）
+# ---------------------------------------------------------------------
+def _markets():
+    return load_config()["markets"]
+
+
+def test_market_clock_times():
+    m = _markets()
+    ts = pd.Timestamp
+    # 日本株: 15:00 JST = 06:00 UTC に終値、60分の余裕で確定、翌日 09:00 JST = 00:00 UTC に始値
+    assert bar_close_utc("2026-12-07", m["jp_stock"]) == ts("2026-12-07 06:00")
+    assert bar_final_utc("2026-12-07", m["jp_stock"]) == ts("2026-12-07 07:00")
+    assert earliest_fill_utc("2026-12-07", m["jp_stock"]) == ts("2026-12-08 00:00")
+    # 米国株: 夏時間と冬時間で、UTCでの時刻が1時間ずれる
+    assert bar_close_utc("2026-12-07", m["us_stock"]) == ts("2026-12-07 21:00")       # EST
+    assert bar_close_utc("2026-07-01", m["us_stock"]) == ts("2026-07-01 20:00")       # EDT
+    assert earliest_fill_utc("2026-12-07", m["us_stock"]) == ts("2026-12-08 14:30")   # 9:30 EST
+    assert earliest_fill_utc("2026-07-01", m["us_stock"]) == ts("2026-07-02 13:30")   # 9:30 EDT
+    # 暗号資産: 足の日付の翌日 00:00 UTC に終値＝次の足の始値。60分の許容つき
+    assert bar_close_utc("2026-12-11", m["crypto"]) == ts("2026-12-12 00:00")
+    assert earliest_fill_utc("2026-12-11", m["crypto"]) == ts("2026-12-12 00:00")
+    assert fill_deadline_utc("2026-12-11", m["crypto"]) == ts("2026-12-12 01:00")
+
+
+def test_clock_validation():
+    for bad in ({"fill_open": {"time": "09:00"}},                                    # bar_close なし
+                {"bar_close": {"time": "25:00"}, "fill_open": {"time": "09:00"}},     # 時刻が範囲外
+                {"bar_close": {"time": "15:00", "tz": "Mars/Base"}, "fill_open": {"time": "09:00"}}):
+        try:
+            validate_clock("x", bad)
+        except ClockError:
+            continue
+        raise AssertionError(f"拒否されるべき設定が通りました: {bad}")
+
+
+def test_drop_unsettled_bars_depends_on_clock_not_run_time():
+    m = _markets()
+    ts = pd.Timestamp
+    jp = _flat(n=5)
+    jp.index = pd.to_datetime(["2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-07"])
+    # 日本株の取引時間中（03:45 UTC）に動いた実行：12/7の足は途中の値なので使わない
+    out, dropped = drop_unsettled(jp, m["jp_stock"], ts("2026-12-07 03:45"))
+    assert [d.date().isoformat() for d in dropped] == ["2026-12-07"] and out.index[-1] == ts("2026-12-04")
+    # 終値の1時間後（07:00 UTC）以降なら確定として使う
+    out, dropped = drop_unsettled(jp, m["jp_stock"], ts("2026-12-07 07:00"))
+    assert dropped == [] and out.index[-1] == ts("2026-12-07")
+    # 米国株：冬時間は 21:00 UTC に終値、22:00 UTC に確定
+    us = _flat(n=2)
+    us.index = pd.to_datetime(["2026-12-07", "2026-12-08"])
+    assert len(drop_unsettled(us, m["us_stock"], ts("2026-12-08 21:30"))[1]) == 1
+    assert len(drop_unsettled(us, m["us_stock"], ts("2026-12-08 22:05"))[1]) == 0
+    # 暗号資産：当日（UTC）の足は、その日が終わるまで確定しない
+    cr = _flat(n=3)
+    cr.index = pd.to_datetime(["2026-12-10", "2026-12-11", "2026-12-12"])
+    out, dropped = drop_unsettled(cr, m["crypto"], ts("2026-12-12 09:57"))
+    assert len(dropped) == 1 and out.index[-1] == ts("2026-12-11")
+
+
+def test_get_prices_drops_unsettled_bar_and_notes_it():
+    m = _markets()["jp_stock"]
+    df = _flat(n=6)
+    df.index = pd.to_datetime(["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-07"])
+    with tempfile.TemporaryDirectory() as d:
+        save_cache(Path(d) / "TEST.T.csv", df)
+        pr = get_prices("TEST.T", m, "3y", "cache", Path(d), pd.Timestamp("2026-12-07"),
+                        now_utc=pd.Timestamp("2026-12-07 03:45"))
+    assert pr.df.index[-1] == pd.Timestamp("2026-12-04")
+    assert any("未確定の足を除外" in n and "2026-12-07" in n for n in pr.notes)
+    assert pr.fetched_tail is None                                   # cacheモードでは取得ログ用の値はない
+
+
+# ---------------------------------------------------------------------
+# ステップ2：価格の取得ログ
+# ---------------------------------------------------------------------
+def test_fetch_log_append_dedupe_and_revision_detection():
+    m = _markets()["crypto"]
+    tail = pd.DataFrame({"Open": [100.0, 101.0], "High": [102.0, 103.0], "Low": [99.0, 100.0],
+                         "Close": [101.0, 102.0], "Volume": [10.0, 11.0]},
+                        index=pd.to_datetime(["2026-12-05", "2026-12-06"]))
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "price_fetch_log.csv"
+        t = pd.Timestamp
+        # 12/5の足は 12/6 00:00 UTC に確定。確定前(12/5 12:00)の取得は「未確定」で、改定の比較に使わない
+        a = rows_from_tail("X", tail.iloc[:1].assign(Close=90.0), t("2026-12-05 12:00"), m)   # 確定前の途中の値
+        b = rows_from_tail("X", tail.iloc[:1], t("2026-12-06 03:00"), m)                      # 確定後の初回: 終値101
+        c = rows_from_tail("X", tail.iloc[:1].assign(Close=103.02), t("2026-12-09 10:00"), m)  # 後日: 103.02（約+2%）
+        e = rows_from_tail("X", tail.iloc[1:], t("2026-12-07 03:00"), m)                      # 12/6の足
+        f = rows_from_tail("X", tail.iloc[1:], t("2026-12-09 10:00"), m)                      # 同じ値のまま
+        for rows in (a, b, c, e, f):
+            assert append_fetch_log(path, rows) == len(rows)
+        assert append_fetch_log(path, b) == 0                                # 同じ (取得時刻,銘柄,足) は重複しない
+        log = read_fetch_log(path)
+        table, stat = summarize_revisions(log)
+        assert stat == {"monitored": 2, "revised": 1}
+        top = table.iloc[0]
+        assert top["bar_date"] == "2026-12-05" and abs(top["rel_change"] - (103.02 / 101.0 - 1)) < 1e-9
+        assert top["n_fetches"] == 2                                          # 確定前の1回は数えない
+        assert "+2.00%" in revisions_section(log)
+    assert "まだありません" in revisions_section(pd.DataFrame())
+
+
+# ---------------------------------------------------------------------
+# ステップ2：判断台帳の市場の時計による検査
+# ---------------------------------------------------------------------
+def test_ledger_market_clock_checks():
+    m = _markets()
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "decisions.csv"
+        # 正常: 日本株、12/8の終値後に判断し、締め切りは約定（翌日の始値）より前
+        assert append_decisions(path, [_row()], markets=m, require_cutoff=True) == 1
+        # tz付きの時刻（Z）も受け付ける
+        assert append_decisions(path, [_row(bar_date="2026-01-09", decided_at_utc="2026-01-09T22:37:00Z",
+                                            input_cutoff_utc="2026-01-09T22:30:00Z")], markets=m) == 1
+        bad_rows = [
+            _row(bar_date="2026-01-13", decided_at_utc="2026-01-13T05:00:00", input_cutoff_utc="2026-01-13T04:00:00"),  # 終値(06:00 UTC)より前
+            _row(bar_date="2026-01-14", decided_at_utc="2026-01-15T03:45:00", input_cutoff_utc="2026-01-14T22:30:00"),  # 始値(00:00 UTC)を過ぎてからの記録
+            _row(market="nowhere"),                                                                                        # 未知の市場
+        ]
+        for bad in bad_rows:
+            try:
+                append_decisions(path, [bad], markets=m)
+            except LedgerError:
+                continue
+            raise AssertionError(f"拒否されるべき行が通りました: {bad}")
+        try:
+            append_decisions(path, [_row(bar_date="2026-01-15", input_cutoff_utc="")], markets=m, require_cutoff=True)
+            raise AssertionError("締め切り必須なのに通りました")
+        except LedgerError:
+            pass
+        assert len(read_ledger(path)) == 2                                    # 拒否された行は何も残さない
+
+
+def test_ledger_crypto_slack_and_cutoff_after_fill():
+    m = _markets()
+    base = dict(market="crypto", symbol="BTC-USD", bar_date="2026-01-08")
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "decisions.csv"
+        # 約定の始値は 1/9 00:00 UTC。00:40 の判断は許容(60分)内、締め切りが始値以前なら正常
+        assert append_decisions(path, [_row(**base, decided_at_utc="2026-01-09T00:40:00",
+                                            input_cutoff_utc="2026-01-08T23:55:00")], markets=m) == 1
+        # 同じ許容内でも、始値より後(00:30)に出た情報を使っていれば先読みとして拒否
+        try:
+            append_decisions(path, [_row(**{**base, "bar_date": "2026-01-09"}, decided_at_utc="2026-01-10T00:40:00",
+                                         input_cutoff_utc="2026-01-10T00:30:00")], markets=m)
+            raise AssertionError("先読みの行が通りました")
+        except LedgerError:
+            pass
+        # 許容(60分)を超えた記録は拒否
+        try:
+            append_decisions(path, [_row(**{**base, "bar_date": "2026-01-10"}, decided_at_utc="2026-01-11T01:30:00",
+                                         input_cutoff_utc="2026-01-10T23:00:00")], markets=m)
+            raise AssertionError("遅すぎる判断が通りました")
+        except LedgerError:
+            pass
+
+
+# ---------------------------------------------------------------------
+# ステップ2：判断単位の評価
+# ---------------------------------------------------------------------
+def _eval_fixture():
+    idx = pd.bdate_range("2026-03-02", periods=12)
+
+    def frame(close_overrides, open_overrides=None):
+        o, c = np.full(12, 100.0), np.full(12, 100.0)
+        for i, v in (open_overrides or {}).items():
+            o[i] = v
+        for i, v in close_overrides.items():
+            c[i] = v
+        return pd.DataFrame({"Open": o, "High": np.maximum(o, c), "Low": np.minimum(o, c), "Close": c, "Volume": 1.0}, index=idx)
+
+    frames = {"A": frame({6: 110.0, 11: 99.0}, {7: 110.0}),       # 判断銘柄: 1つ目の窓で+10%、2つ目の窓で-10%
+              "REF": frame({6: 104.0}),                            # 基準: 1つ目の窓で+4%、2つ目は0%
+              "P": frame({6: 96.0})}                               # 他の銘柄: 1つ目の窓で-4%、2つ目は0%
+    cfg = {"universe": {"jp_stock": [{"symbol": "A"}, {"symbol": "REF"}, {"symbol": "P"}]},
+           "markets": {"jp_stock": {"label": "日本株", "ref_symbol": "REF"}}, "regimes": None}
+    trades = pd.DataFrame([
+        {"date": idx[2], "from_pos": 0.0, "to_pos": 1.0, "price": 100.0, "cost": 0.0},     # 買い（5営業日後まで評価できる）
+        {"date": idx[7], "from_pos": 1.0, "to_pos": 0.0, "price": 110.0, "cost": 0.0},     # 手仕舞い（ちょうど評価できる）
+        {"date": idx[10], "from_pos": 0.0, "to_pos": 1.0, "price": 100.0, "cost": 0.0},    # まだ5営業日たっていない → 評価しない
+    ])
+    res = SleeveResult("jp_stock", "A", "A", "arm1", False, pd.DataFrame(), trades)
+    return cfg, [res], frames
+
+
+def test_evaluation_scores_decisions_against_ref_and_peers():
+    cfg, results, frames = _eval_fixture()
+    sc = score_trades(cfg, results, frames, horizon=5)
+    assert len(sc) == 2                                           # 3つ目はまだ評価できない
+    buy, sell = sc.iloc[0], sc.iloc[1]
+    assert abs(buy["r_asset"] - 0.10) < 1e-12 and abs(buy["r_ref"] - 0.04) < 1e-12
+    assert abs(buy["r_peers"] - 0.0) < 1e-12                      # 他の銘柄=REF(+4%)とP(-4%)の平均
+    assert abs(buy["v_ref"] - 0.06) < 1e-12 and abs(buy["v_peers"] - 0.10) < 1e-12
+    # 手仕舞い: その後に-10%下がった → 避けられた分が価値になる（方向 -1 ×（-10% - 0%））
+    assert sell["direction"] == -1.0 and abs(sell["v_ref"] - 0.10) < 1e-12 and abs(sell["v_peers"] - 0.10) < 1e-12
+    summ = summarize_scores(sc).iloc[0]
+    assert summ["n"] == 2 and abs(summ["mean_ref_bps"] - 800.0) < 1e-6 and summ["hit_peers"] == 1.0
+
+
+def test_evaluation_skips_ref_symbol_itself_and_handles_empty():
+    cfg, results, frames = _eval_fixture()
+    res = SleeveResult("jp_stock", "REF", "REF", "arm1", False, pd.DataFrame(), results[0].trades)
+    sc = score_trades(cfg, [res], frames, horizon=5)
+    assert sc["r_ref"].isna().all() and sc["v_ref"].isna().all()   # 基準銘柄自身は基準比較しない
+    assert sc["v_peers"].notna().all()
+    md = build_evaluation_md(cfg, [SleeveResult("jp_stock", "A", "A", "arm1", False, pd.DataFrame(),
+                                                results[0].trades.iloc[0:0])], frames, pd.Timestamp("2026-12-12"))
+    assert "まだ評価できる判断がありません" in md
+
+
+def test_evaluation_markdown_flags_small_samples():
+    cfg, results, frames = _eval_fixture()
+    md = build_evaluation_md(cfg, results, frames, pd.Timestamp("2026-12-12"))
+    assert "arm1" in md and "参考（件数不足）" in md and "判定可" not in md
+
+
+def test_config_rejects_bad_clock_ref_symbol_and_evaluation():
+    import copy
+    cfg = load_config()
+    no_clock = copy.deepcopy(cfg); del no_clock["markets"]["jp_stock"]["bar_close"]
+    bad_ref = copy.deepcopy(cfg); bad_ref["markets"]["jp_stock"]["ref_symbol"] = "9999.T"
+    bad_eval = copy.deepcopy(cfg); bad_eval["evaluation"] = {"horizon_bars": 0}
+    for bad in (no_clock, bad_ref, bad_eval):
+        try:
+            validate(bad)
+        except ConfigError:
+            continue
+        raise AssertionError("拒否されるべき設定が通りました")
+
+
+def test_end_to_end_writes_evaluation_report():
+    cfg = load_config()
+    with tempfile.TemporaryDirectory() as d:
+        data, reports = Path(d) / "data", Path(d) / "reports"
+        code = run(cfg, "synthetic", data, reports, datetime(2027, 1, 15, 22, 37, tzinfo=timezone.utc))
+        assert code == 0
+        md = (reports / "evaluation.md").read_text(encoding="utf-8")
+        assert "判断単位の評価" in md and "判断数" in md and "buy_and_hold" in md     # 買い持ちの最初の買いは評価できる
 
 
 if __name__ == "__main__":

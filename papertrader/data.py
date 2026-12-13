@@ -14,6 +14,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .marketclock import drop_unsettled
+
 COLUMNS = ["Open", "High", "Low", "Close", "Volume"]
 
 
@@ -27,6 +29,7 @@ class PriceResult:
     df: pd.DataFrame
     fetched_ok: bool                      # 今回の取得に成功したか（キャッシュ流用ならFalse）
     notes: list[str] = field(default_factory=list)
+    fetched_tail: pd.DataFrame | None = None   # 今回Yahooから届いた直近の足（生の値。取得ログ用。live以外はNone）
 
 
 def safe_name(symbol: str) -> str:
@@ -177,11 +180,18 @@ def get_prices(
     cache_dir: Path,
     today: pd.Timestamp,
     synthetic_days: int = 900,
+    now_utc: pd.Timestamp | None = None,
 ) -> PriceResult:
-    """mode: live=取得+キャッシュ更新 / cache=キャッシュのみ / synthetic=乱数データ"""
+    """mode: live=取得+キャッシュ更新 / cache=キャッシュのみ / synthetic=乱数データ
+
+    now_utc: 実行時刻（UTC、タイムゾーン情報なし）。この時点でまだ確定していない足は取り除く。
+             省略時は「today の定時実行時刻（22:37 UTC）」とみなす。"""
+    if now_utc is None:
+        now_utc = today + pd.Timedelta(hours=22, minutes=37)
     path = cache_dir / f"{safe_name(symbol)}.csv"
     notes: list[str] = []
     fetched_ok = True
+    fetched_tail = None
 
     if mode == "synthetic":
         df = synthetic_prices(symbol, today - pd.Timedelta(days=1), market_cfg["calendar"], days=synthetic_days)
@@ -193,6 +203,7 @@ def get_prices(
         cached = load_cache(path)
         try:
             fresh = fetch_yahoo(symbol, period)
+            fetched_tail = fresh.tail(5)
             df = fresh if cached is None else clean_frame(pd.concat([cached[~cached.index.isin(fresh.index)], fresh]))
             save_cache(path, df)
         except DataError as e:
@@ -206,13 +217,18 @@ def get_prices(
         df, split_notes = repair_unadjusted_splits(df)
         notes.extend(split_notes)
 
-    # 24時間市場（FX/暗号資産）の未確定の当日足は、先読み・ブレを避けるため捨てる。
-    if market_cfg.get("drop_today_bar"):
+    # 未確定の足は使わない。実行時刻が市場の取引時間中（GitHub Actionsの遅れで起こりうる）でも、
+    # 途中の価格を終値として扱わないため。確定時刻は市場ごとの時計（marketclock）で判定する。
+    if "bar_close" in market_cfg:
+        df, dropped = drop_unsettled(df, market_cfg, now_utc)
+        if dropped:
+            notes.append(f"未確定の足を除外（{', '.join(str(d.date()) for d in reversed(dropped))}）")
+    elif market_cfg.get("drop_today_bar"):       # 旧設定との互換（bar_close がない設定ファイル用）
         n0 = len(df)
         df = df[df.index < today]
         if len(df) < n0:
             notes.append("未確定の当日足を除外")
-    return PriceResult(symbol=symbol, df=df, fetched_ok=fetched_ok, notes=notes)
+    return PriceResult(symbol=symbol, df=df, fetched_ok=fetched_ok, notes=notes, fetched_tail=fetched_tail)
 
 
 def check_frame(df: pd.DataFrame, market_cfg: dict, today: pd.Timestamp, min_rows: int = 250) -> list[str]:

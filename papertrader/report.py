@@ -22,6 +22,7 @@ def build_report(
     alerts: list[str],
     run_ts: pd.Timestamp,
     mode: str,
+    extra_sections: list[str] | None = None,
 ) -> str:
     labels = {k: v["label"] for k, v in cfg["markets"].items()}
     start = pd.Timestamp(cfg["paper_start"])
@@ -82,6 +83,10 @@ def build_report(
     for h in health:
         a(f"| {h['symbol']} | {h['last']} | {h['rows']} | {h['status']} |")
     a("")
+
+    for sec in extra_sections or []:      # 取得ログの確認など、追加の節
+        a(sec.rstrip("\n"))
+        a("")
 
     a("## 戦略の説明")
     for s in cfg["strategies"]:

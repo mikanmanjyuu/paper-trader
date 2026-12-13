@@ -13,12 +13,19 @@
 整合性の確認:
   - input_cutoff_utc（判断に使った情報の締め切り）が decided_at_utc（判断した時刻）より後なら、
     時間の前後が矛盾しているので拒否する。
+  - markets（config の markets）を渡して書き込むと、市場の時計でさらに検査する（LLMアームはこの形で書く）:
+      * 判断の時刻が、その足の終値より前 → 拒否（まだ存在しない終値で判断したことになる）
+      * 情報の締め切りが、約定する始値の時刻より後 → 拒否（始値の後に出た情報を使った＝先読み）
+      * 判断の記録が、約定する始値の時刻（＋許容）より後 → 拒否（始値では約定できなかった判断）
+    require_cutoff=True なら、情報の締め切りの記録も必須にする。
 """
 from __future__ import annotations
 
 from pathlib import Path
 
 import pandas as pd
+
+from .marketclock import bar_close_utc, earliest_fill_utc, fill_deadline_utc
 
 LEDGER_COLUMNS = [
     "arm_id", "market", "symbol", "bar_date", "target_position",
@@ -32,7 +39,15 @@ class LedgerError(Exception):
     """台帳への不正な書き込み・読み込み。メッセージに原因を書く（診断用）。"""
 
 
-def _validate_row(row: dict) -> dict:
+def _utc(x) -> pd.Timestamp:
+    """時刻をUTC（タイムゾーン情報なし）に揃える。tz付きの文字列（Z や +09:00）も受け付ける。"""
+    ts = pd.Timestamp(x)
+    if ts.tzinfo is not None:
+        ts = ts.tz_convert("UTC").tz_localize(None)
+    return ts
+
+
+def _validate_row(row: dict, markets: dict | None = None, require_cutoff: bool = False) -> dict:
     for k in REQUIRED:
         if row.get(k) in (None, ""):
             raise LedgerError(f"必須項目がありません: {k}（行: {row}）")
@@ -44,14 +59,31 @@ def _validate_row(row: dict) -> dict:
         raise LedgerError(f"target_position は -1〜1 にしてください: {pos}")
     try:
         bar = pd.Timestamp(row["bar_date"]).normalize()
-        decided = pd.Timestamp(row["decided_at_utc"])
+        decided = _utc(row["decided_at_utc"])
     except Exception as e:
         raise LedgerError(f"日付として読めません（行: {row}）") from e
-    cutoff = row.get("input_cutoff_utc")
-    if cutoff not in (None, ""):
-        if pd.Timestamp(cutoff) > decided:
+    cutoff_raw = row.get("input_cutoff_utc")
+    has_cutoff = cutoff_raw not in (None, "") and not pd.isna(cutoff_raw)
+    cutoff = _utc(cutoff_raw) if has_cutoff else None
+    if require_cutoff and not has_cutoff:
+        raise LedgerError(f"input_cutoff_utc（情報の締め切り）が必須です（行: {row}）")
+    if has_cutoff and cutoff > decided:
+        raise LedgerError(
+            f"情報の締め切り({cutoff_raw})が判断時刻({row['decided_at_utc']})より後です。先読みの疑いがあります")
+    if markets is not None:
+        mcfg = markets.get(row["market"])
+        if mcfg is None:
+            raise LedgerError(f"market '{row['market']}' が config の markets にありません")
+        close, fill, deadline = bar_close_utc(bar, mcfg), earliest_fill_utc(bar, mcfg), fill_deadline_utc(bar, mcfg)
+        if decided < close:
+            raise LedgerError(f"判断時刻({decided})が、足 {bar.date()} の終値の時刻({close})より前です")
+        if has_cutoff and cutoff > fill:
             raise LedgerError(
-                f"情報の締め切り({cutoff})が判断時刻({row['decided_at_utc']})より後です。先読みの疑いがあります")
+                f"情報の締め切り({cutoff})が、約定する始値の時刻({fill})より後です。始値の後に出た情報を使っています（先読み）")
+        if decided > deadline:
+            raise LedgerError(
+                f"判断の記録時刻({decided})が、約定する始値の時刻({fill}、許容込みで{deadline})を過ぎています。"
+                "始値では約定できない判断なので記録できません（実行が遅れた可能性）")
     out = {c: row.get(c, "") for c in LEDGER_COLUMNS}
     out["target_position"] = pos
     out["bar_date"] = bar.date().isoformat()
@@ -69,10 +101,11 @@ def read_ledger(path: Path) -> pd.DataFrame:
     return df
 
 
-def append_decisions(path: Path, rows: list[dict]) -> int:
-    """判断を追記する。既に同じキーの記録があれば無視する。戻り値は新しく追加した行数。"""
+def append_decisions(path: Path, rows: list[dict], markets: dict | None = None, require_cutoff: bool = False) -> int:
+    """判断を追記する。既に同じキーの記録があれば無視する。戻り値は新しく追加した行数。
+    markets を渡すと市場の時計で検査する（モジュール冒頭の説明を参照）。1行でも不正なら、全体を書かずに例外にする。"""
     path = Path(path)
-    new = pd.DataFrame([_validate_row(r) for r in rows], columns=LEDGER_COLUMNS)
+    new = pd.DataFrame([_validate_row(r, markets, require_cutoff) for r in rows], columns=LEDGER_COLUMNS)
     old = read_ledger(path)
     n_old = len(old)
     merged = pd.concat([old, new], ignore_index=True) if n_old else new

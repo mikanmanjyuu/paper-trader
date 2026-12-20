@@ -16,10 +16,10 @@ jp_stock,6758.T,donchian_breakout,2026-12-08,0.0,1.0,4237.0,0.0015
 jp_stock,6758.T,donchian_breakout,2026-12-11,1.0,0.0,4091.0,0.0015
 jp_stock,8306.T,buy_and_hold,2026-12-07,0.0,1.0,3285.0,0.0015
 jp_stock,8306.T,monthly_momentum,2026-12-08,0.0,1.0,3195.0,0.0015
-us_stock,SPY,buy_and_hold,2026-12-07,0.0,1.0,724.8599853515625,0.001
-us_stock,SPY,rsi_reversion,2026-12-08,0.0,1.0,722.7899780273438,0.001
-us_stock,SPY,monthly_momentum,2026-12-08,0.0,1.0,722.7899780273438,0.001
-us_stock,SPY,random_hold_s1,2026-12-14,0.0,1.0,707.5499877929688,0.001
+us_stock,SPY,buy_and_hold,2026-12-07,0.0,1.0,722.5043906149066,0.001
+us_stock,SPY,rsi_reversion,2026-12-08,0.0,1.0,720.4411371878684,0.001
+us_stock,SPY,monthly_momentum,2026-12-08,0.0,1.0,720.4411371878684,0.001
+us_stock,SPY,random_hold_s1,2026-12-14,0.0,1.0,705.2506826749686,0.001
 us_stock,QQQ,buy_and_hold,2026-12-07,0.0,1.0,646.739990234375,0.001
 us_stock,QQQ,monthly_momentum,2026-12-08,0.0,1.0,646.22998046875,0.001
 us_stock,QQQ,random_hold_s1,2026-12-14,0.0,1.0,641.5800170898438,0.001

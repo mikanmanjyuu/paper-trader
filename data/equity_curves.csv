@@ -703,7 +703,8 @@ crypto,BTC-USD,buy_and_hold,2026-12-15,1.0,0.9722961835462475,-0.031998984471301
 crypto,BTC-USD,buy_and_hold,2026-12-16,1.0,0.9668921458849945,-0.005558015913980974,0.0,baseline
 crypto,BTC-USD,buy_and_hold,2026-12-17,1.0,0.9841248087923565,0.017822735431974213,0.0,baseline
 crypto,BTC-USD,buy_and_hold,2026-12-18,1.0,1.0045731570218441,0.02077820622628157,0.0,baseline
-crypto,BTC-USD,buy_and_hold,2026-12-19,1.0,1.0266621470097201,0.021988433429140253,0.0,baseline
+crypto,BTC-USD,buy_and_hold,2026-12-19,1.0,1.0341152696387326,0.02940762692133725,0.0,baseline
+crypto,BTC-USD,buy_and_hold,2026-12-20,1.0,1.0317436029729272,-0.002293425825376172,0.0,baseline
 crypto,BTC-USD,sma_trend,2026-12-05,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,sma_trend,2026-12-06,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,sma_trend,2026-12-07,0.0,1.0,0.0,0.0,baseline
@@ -719,6 +720,7 @@ crypto,BTC-USD,sma_trend,2026-12-16,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,sma_trend,2026-12-17,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,sma_trend,2026-12-18,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,sma_trend,2026-12-19,0.0,1.0,0.0,0.0,baseline
+crypto,BTC-USD,sma_trend,2026-12-20,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,donchian_breakout,2026-12-08,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,donchian_breakout,2026-12-09,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,donchian_breakout,2026-12-10,0.0,1.0,0.0,0.0,baseline
@@ -731,6 +733,7 @@ crypto,BTC-USD,donchian_breakout,2026-12-16,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,donchian_breakout,2026-12-17,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,donchian_breakout,2026-12-18,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,donchian_breakout,2026-12-19,0.0,1.0,0.0,0.0,baseline
+crypto,BTC-USD,donchian_breakout,2026-12-20,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,rsi_reversion,2026-12-08,1.0,0.9947723908943503,-0.005227609105649678,0.003,baseline
 crypto,BTC-USD,rsi_reversion,2026-12-09,1.0,1.0604478348623054,0.06602057372029546,0.0,baseline
 crypto,BTC-USD,rsi_reversion,2026-12-10,1.0,0.9859201217376216,-0.07027947125221956,0.0,baseline
@@ -742,7 +745,8 @@ crypto,BTC-USD,rsi_reversion,2026-12-15,1.0,0.9303480360855321,-0.03199898447130
 crypto,BTC-USD,rsi_reversion,2026-12-16,1.0,0.9251771468954277,-0.005558015913980974,0.0,baseline
 crypto,BTC-USD,rsi_reversion,2026-12-17,1.0,0.9416663344122537,0.017822735431974213,0.0,baseline
 crypto,BTC-USD,rsi_reversion,2026-12-18,1.0,0.9612324717050181,0.02077820622628157,0.0,baseline
-crypto,BTC-USD,rsi_reversion,2026-12-19,1.0,0.9823684679190319,0.021988433429140253,0.0,baseline
+crypto,BTC-USD,rsi_reversion,2026-12-19,1.0,0.9895000376175942,0.02940762692133725,0.0,baseline
+crypto,BTC-USD,rsi_reversion,2026-12-20,1.0,0.9872306926771113,-0.002293425825376172,0.0,baseline
 crypto,BTC-USD,monthly_momentum,2026-12-08,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,monthly_momentum,2026-12-09,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,monthly_momentum,2026-12-10,0.0,1.0,0.0,0.0,baseline
@@ -755,12 +759,14 @@ crypto,BTC-USD,monthly_momentum,2026-12-16,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,monthly_momentum,2026-12-17,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,monthly_momentum,2026-12-18,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,monthly_momentum,2026-12-19,0.0,1.0,0.0,0.0,baseline
+crypto,BTC-USD,monthly_momentum,2026-12-20,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,random_hold_s1,2026-12-14,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,random_hold_s1,2026-12-15,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,random_hold_s1,2026-12-16,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,random_hold_s1,2026-12-17,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,random_hold_s1,2026-12-18,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,random_hold_s1,2026-12-19,0.0,1.0,0.0,0.0,baseline
+crypto,BTC-USD,random_hold_s1,2026-12-20,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,buy_and_hold,2026-12-05,1.0,0.937375215968506,-0.06262478403149396,0.003,baseline
 crypto,ETH-USD,buy_and_hold,2026-12-06,1.0,1.0103573310536393,0.07785795254862538,0.0,baseline
 crypto,ETH-USD,buy_and_hold,2026-12-07,1.0,1.0180008138306964,0.0075651282394182395,0.0,baseline
@@ -775,7 +781,8 @@ crypto,ETH-USD,buy_and_hold,2026-12-15,1.0,0.9738704959060406,-0.002784142116632
 crypto,ETH-USD,buy_and_hold,2026-12-16,1.0,0.9592257652437245,-0.015037657187356723,0.0,baseline
 crypto,ETH-USD,buy_and_hold,2026-12-17,1.0,1.0131573821168478,0.05622411201540256,0.0,baseline
 crypto,ETH-USD,buy_and_hold,2026-12-18,1.0,1.0693159245647392,0.05542923877291028,0.0,baseline
-crypto,ETH-USD,buy_and_hold,2026-12-19,1.0,1.0953690494032218,0.024364291450244213,0.0,baseline
+crypto,ETH-USD,buy_and_hold,2026-12-19,1.0,1.1035987557102545,0.03206052613447219,0.0,baseline
+crypto,ETH-USD,buy_and_hold,2026-12-20,1.0,1.1030353675816382,-0.0005105008733483629,0.0,baseline
 crypto,ETH-USD,sma_trend,2026-12-05,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,sma_trend,2026-12-06,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,sma_trend,2026-12-07,0.0,1.0,0.0,0.0,baseline
@@ -791,6 +798,7 @@ crypto,ETH-USD,sma_trend,2026-12-16,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,sma_trend,2026-12-17,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,sma_trend,2026-12-18,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,sma_trend,2026-12-19,0.0,1.0,0.0,0.0,baseline
+crypto,ETH-USD,sma_trend,2026-12-20,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,donchian_breakout,2026-12-08,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,donchian_breakout,2026-12-09,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,donchian_breakout,2026-12-10,0.0,1.0,0.0,0.0,baseline
@@ -803,6 +811,7 @@ crypto,ETH-USD,donchian_breakout,2026-12-16,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,donchian_breakout,2026-12-17,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,donchian_breakout,2026-12-18,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,donchian_breakout,2026-12-19,0.0,1.0,0.0,0.0,baseline
+crypto,ETH-USD,donchian_breakout,2026-12-20,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,rsi_reversion,2026-12-08,1.0,0.9878266626227686,-0.012173337377231364,0.003,baseline
 crypto,ETH-USD,rsi_reversion,2026-12-09,1.0,1.0436712116220477,0.056532741129913244,0.0,baseline
 crypto,ETH-USD,rsi_reversion,2026-12-10,1.0,1.0011215330459151,-0.040769236616197246,0.0,baseline
@@ -814,7 +823,8 @@ crypto,ETH-USD,rsi_reversion,2026-12-15,1.0,0.9537800669968823,-0.00278414211663
 crypto,ETH-USD,rsi_reversion,2026-12-16,1.0,0.939437449317249,-0.015037657187356723,0.0,baseline
 crypto,ETH-USD,rsi_reversion,2026-12-17,1.0,0.9922564856991262,0.05622411201540256,0.0,baseline
 crypto,ETH-USD,rsi_reversion,2026-12-18,1.0,1.047256507368912,0.05542923877291028,0.0,baseline
-crypto,ETH-USD,rsi_reversion,2026-12-19,1.0,1.0727721701376127,0.02436429145024399,0.0,baseline
+crypto,ETH-USD,rsi_reversion,2026-12-19,1.0,1.080832101992909,0.03206052613447219,0.0,baseline
+crypto,ETH-USD,rsi_reversion,2026-12-20,0.0,1.077566551196392,-0.0030213303162403005,0.003,baseline
 crypto,ETH-USD,monthly_momentum,2026-12-08,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,monthly_momentum,2026-12-09,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,monthly_momentum,2026-12-10,0.0,1.0,0.0,0.0,baseline
@@ -827,9 +837,11 @@ crypto,ETH-USD,monthly_momentum,2026-12-16,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,monthly_momentum,2026-12-17,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,monthly_momentum,2026-12-18,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,monthly_momentum,2026-12-19,0.0,1.0,0.0,0.0,baseline
+crypto,ETH-USD,monthly_momentum,2026-12-20,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,random_hold_s1,2026-12-14,1.0,0.9385917410745807,-0.061408258925419346,0.003,baseline
 crypto,ETH-USD,random_hold_s1,2026-12-15,1.0,0.9359785682779314,-0.002784142116632693,0.0,baseline
 crypto,ETH-USD,random_hold_s1,2026-12-16,1.0,0.9219036434334549,-0.015037657187356723,0.0,baseline
 crypto,ETH-USD,random_hold_s1,2026-12-17,1.0,0.9737368571492652,0.05622411201540256,0.0,baseline
 crypto,ETH-USD,random_hold_s1,2026-12-18,1.0,1.027710349906175,0.05542923877291028,0.0,baseline
-crypto,ETH-USD,random_hold_s1,2026-12-19,1.0,1.0527497843977214,0.02436429145024399,0.0,baseline
+crypto,ETH-USD,random_hold_s1,2026-12-19,1.0,1.0606592844380096,0.03206052613447219,0.0,baseline
+crypto,ETH-USD,random_hold_s1,2026-12-20,1.0,1.0601178169469787,-0.000510500873348585,0.0,baseline

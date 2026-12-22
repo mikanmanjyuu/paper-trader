@@ -18,14 +18,17 @@ jp_stock,8306.T,buy_and_hold,2026-12-07,0.0,1.0,3285.0,0.0015
 jp_stock,8306.T,monthly_momentum,2026-12-08,0.0,1.0,3195.0,0.0015
 us_stock,SPY,buy_and_hold,2026-12-07,0.0,1.0,722.5043906149066,0.001
 us_stock,SPY,rsi_reversion,2026-12-08,0.0,1.0,720.4411371878684,0.001
+us_stock,SPY,rsi_reversion,2026-12-21,1.0,0.0,731.3400268554688,0.001
 us_stock,SPY,monthly_momentum,2026-12-08,0.0,1.0,720.4411371878684,0.001
 us_stock,SPY,random_hold_s1,2026-12-14,0.0,1.0,705.2506826749686,0.001
-us_stock,QQQ,buy_and_hold,2026-12-07,0.0,1.0,646.739990234375,0.001
-us_stock,QQQ,monthly_momentum,2026-12-08,0.0,1.0,646.22998046875,0.001
-us_stock,QQQ,random_hold_s1,2026-12-14,0.0,1.0,641.5800170898438,0.001
+us_stock,QQQ,buy_and_hold,2026-12-07,0.0,1.0,645.6133031986091,0.001
+us_stock,QQQ,donchian_breakout,2026-12-21,0.0,1.0,679.9099731445312,0.001
+us_stock,QQQ,monthly_momentum,2026-12-08,0.0,1.0,645.1041808588803,0.001
+us_stock,QQQ,random_hold_s1,2026-12-14,0.0,1.0,640.4623325105936,0.001
 us_stock,AAPL,buy_and_hold,2026-12-07,0.0,1.0,348.8399963378906,0.001
 us_stock,AAPL,sma_trend,2026-12-07,0.0,1.0,348.8399963378906,0.001
 us_stock,AAPL,sma_trend,2026-12-15,1.0,0.0,332.2099914550781,0.001
+us_stock,AAPL,sma_trend,2026-12-21,0.0,1.0,336.20001220703125,0.001
 us_stock,AAPL,donchian_breakout,2026-12-08,0.0,1.0,350.6300048828125,0.001
 us_stock,AAPL,donchian_breakout,2026-12-11,1.0,0.0,341.4200134277344,0.001
 us_stock,AAPL,monthly_momentum,2026-12-08,0.0,1.0,350.6300048828125,0.001
@@ -62,5 +65,5 @@ crypto,BTC-USD,buy_and_hold,2026-12-05,0.0,1.0,45358.2890625,0.003
 crypto,BTC-USD,rsi_reversion,2026-12-08,0.0,1.0,47403.43359375,0.003
 crypto,ETH-USD,buy_and_hold,2026-12-05,0.0,1.0,1412.350341796875,0.003
 crypto,ETH-USD,rsi_reversion,2026-12-08,0.0,1.0,1442.10009765625,0.003
-crypto,ETH-USD,rsi_reversion,2026-12-20,1.0,0.0,1563.32470703125,0.003
+crypto,ETH-USD,rsi_reversion,2026-12-20,1.0,0.0,1563.358154296875,0.003
 crypto,ETH-USD,random_hold_s1,2026-12-14,0.0,1.0,1469.527587890625,0.003

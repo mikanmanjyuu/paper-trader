@@ -10,6 +10,7 @@ jp_stock,1321.T,buy_and_hold,2026-12-16,1.0,0.9605662623431019,-0.00247239157708
 jp_stock,1321.T,buy_and_hold,2026-12-17,1.0,0.9865960891899176,0.02709841878406305,0.0,baseline
 jp_stock,1321.T,buy_and_hold,2026-12-18,1.0,0.9980238629424514,0.011583031676029698,0.0,baseline
 jp_stock,1321.T,buy_and_hold,2026-12-21,1.0,1.0080231286480656,0.010019064750750095,0.0,baseline
+jp_stock,1321.T,buy_and_hold,2026-12-22,1.0,1.0161178461234863,0.008030289430240645,0.0,baseline
 jp_stock,1321.T,sma_trend,2026-12-07,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,sma_trend,2026-12-08,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,sma_trend,2026-12-09,0.0,1.0,0.0,0.0,baseline
@@ -21,6 +22,7 @@ jp_stock,1321.T,sma_trend,2026-12-16,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,sma_trend,2026-12-17,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,sma_trend,2026-12-18,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,sma_trend,2026-12-21,0.0,1.0,0.0,0.0,baseline
+jp_stock,1321.T,sma_trend,2026-12-22,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,donchian_breakout,2026-12-08,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,donchian_breakout,2026-12-09,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,donchian_breakout,2026-12-10,0.0,1.0,0.0,0.0,baseline
@@ -31,6 +33,7 @@ jp_stock,1321.T,donchian_breakout,2026-12-16,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,donchian_breakout,2026-12-17,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,donchian_breakout,2026-12-18,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,donchian_breakout,2026-12-21,0.0,1.0,0.0,0.0,baseline
+jp_stock,1321.T,donchian_breakout,2026-12-22,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,rsi_reversion,2026-12-08,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,rsi_reversion,2026-12-09,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,rsi_reversion,2026-12-10,0.0,1.0,0.0,0.0,baseline
@@ -41,6 +44,7 @@ jp_stock,1321.T,rsi_reversion,2026-12-16,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,rsi_reversion,2026-12-17,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,rsi_reversion,2026-12-18,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,rsi_reversion,2026-12-21,0.0,1.0,0.0,0.0,baseline
+jp_stock,1321.T,rsi_reversion,2026-12-22,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,monthly_momentum,2026-12-08,1.0,1.0195434159307248,0.01954341593072484,0.0015,baseline
 jp_stock,1321.T,monthly_momentum,2026-12-09,1.0,1.0086138905989903,-0.010720019531249791,0.0,baseline
 jp_stock,1321.T,monthly_momentum,2026-12-10,1.0,1.0161177898791125,0.007439813540209839,0.0,baseline
@@ -51,12 +55,14 @@ jp_stock,1321.T,monthly_momentum,2026-12-16,1.0,0.9872443004269968,-0.0024723915
 jp_stock,1321.T,monthly_momentum,2026-12-17,1.0,1.013997059922147,0.02709841878406305,0.0,baseline
 jp_stock,1321.T,monthly_momentum,2026-12-18,1.0,1.0257422199866262,0.011583031676029698,0.0,baseline
 jp_stock,1321.T,monthly_momentum,2026-12-21,1.0,1.0360191977062505,0.010019064750750317,0.0,baseline
+jp_stock,1321.T,monthly_momentum,2026-12-22,1.0,1.0443387317191173,0.008030289430240423,0.0,baseline
 jp_stock,1321.T,random_hold_s1,2026-12-14,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,random_hold_s1,2026-12-15,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,random_hold_s1,2026-12-16,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,random_hold_s1,2026-12-17,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,random_hold_s1,2026-12-18,0.0,1.0,0.0,0.0,baseline
 jp_stock,1321.T,random_hold_s1,2026-12-21,0.0,1.0,0.0,0.0,baseline
+jp_stock,1321.T,random_hold_s1,2026-12-22,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,buy_and_hold,2026-12-07,1.0,0.9878776744661362,-0.012122325533863831,0.0015,baseline
 jp_stock,1306.T,buy_and_hold,2026-12-08,1.0,0.9888433270283841,0.000977502161661592,0.0,baseline
 jp_stock,1306.T,buy_and_hold,2026-12-09,1.0,0.981600822299672,-0.007324218640860747,0.0,baseline
@@ -68,6 +74,7 @@ jp_stock,1306.T,buy_and_hold,2026-12-16,1.0,0.9509408561449642,-0.01129518089593
 jp_stock,1306.T,buy_and_hold,2026-12-17,1.0,0.9673572444014521,0.017263311540781423,0.0,baseline
 jp_stock,1306.T,buy_and_hold,2026-12-18,1.0,0.9760481911362522,0.008984216312121207,0.0,baseline
 jp_stock,1306.T,buy_and_hold,2026-12-21,1.0,0.9859462956670721,0.010140999820200669,0.0,baseline
+jp_stock,1306.T,buy_and_hold,2026-12-22,1.0,0.9987414315592041,0.01297751809440606,0.0,baseline
 jp_stock,1306.T,sma_trend,2026-12-07,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,sma_trend,2026-12-08,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,sma_trend,2026-12-09,0.0,1.0,0.0,0.0,baseline
@@ -79,6 +86,7 @@ jp_stock,1306.T,sma_trend,2026-12-16,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,sma_trend,2026-12-17,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,sma_trend,2026-12-18,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,sma_trend,2026-12-21,0.0,1.0,0.0,0.0,baseline
+jp_stock,1306.T,sma_trend,2026-12-22,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,donchian_breakout,2026-12-08,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,donchian_breakout,2026-12-09,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,donchian_breakout,2026-12-10,0.0,1.0,0.0,0.0,baseline
@@ -89,6 +97,7 @@ jp_stock,1306.T,donchian_breakout,2026-12-16,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,donchian_breakout,2026-12-17,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,donchian_breakout,2026-12-18,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,donchian_breakout,2026-12-21,0.0,1.0,0.0,0.0,baseline
+jp_stock,1306.T,donchian_breakout,2026-12-22,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,rsi_reversion,2026-12-08,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,rsi_reversion,2026-12-09,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,rsi_reversion,2026-12-10,0.0,1.0,0.0,0.0,baseline
@@ -99,6 +108,7 @@ jp_stock,1306.T,rsi_reversion,2026-12-16,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,rsi_reversion,2026-12-17,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,rsi_reversion,2026-12-18,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,rsi_reversion,2026-12-21,0.0,1.0,0.0,0.0,baseline
+jp_stock,1306.T,rsi_reversion,2026-12-22,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,monthly_momentum,2026-12-08,1.0,1.0105895570992391,0.010589557099239144,0.0015,baseline
 jp_stock,1306.T,monthly_momentum,2026-12-09,1.0,1.0031877782268739,-0.007324218640860525,0.0,baseline
 jp_stock,1306.T,monthly_momentum,2026-12-10,1.0,1.0110829638471905,0.007870097494879102,0.0,baseline
@@ -109,12 +119,14 @@ jp_stock,1306.T,monthly_momentum,2026-12-16,1.0,0.9718535508826117,-0.0112951808
 jp_stock,1306.T,monthly_momentum,2026-12-17,1.0,0.9886309615035128,0.017263311540781423,0.0,baseline
 jp_stock,1306.T,monthly_momentum,2026-12-18,1.0,0.9975130359145208,0.008984216312121207,0.0,baseline
 jp_stock,1306.T,monthly_momentum,2026-12-21,1.0,1.0076288154323778,0.010140999820200669,0.0,baseline
+jp_stock,1306.T,monthly_momentum,2026-12-22,1.0,1.0207053366170964,0.01297751809440606,0.0,baseline
 jp_stock,1306.T,random_hold_s1,2026-12-14,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,random_hold_s1,2026-12-15,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,random_hold_s1,2026-12-16,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,random_hold_s1,2026-12-17,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,random_hold_s1,2026-12-18,0.0,1.0,0.0,0.0,baseline
 jp_stock,1306.T,random_hold_s1,2026-12-21,0.0,1.0,0.0,0.0,baseline
+jp_stock,1306.T,random_hold_s1,2026-12-22,0.0,1.0,0.0,0.0,baseline
 jp_stock,7203.T,buy_and_hold,2026-12-07,1.0,0.9939354285714287,-0.006064571428571308,0.0015,baseline
 jp_stock,7203.T,buy_and_hold,2026-12-08,1.0,0.9753918571428574,-0.018656716417910335,0.0,baseline
 jp_stock,7203.T,buy_and_hold,2026-12-09,1.0,0.960842285714286,-0.014916642293068105,0.0,baseline
@@ -126,6 +138,7 @@ jp_stock,7203.T,buy_and_hold,2026-12-16,1.0,0.9468632857142858,-0.03207932341790
 jp_stock,7203.T,buy_and_hold,2026-12-17,1.0,0.933740142857143,-0.013859596263934848,0.0,baseline
 jp_stock,7203.T,buy_and_hold,2026-12-18,1.0,0.9454368571428573,0.01252673388328751,0.0,baseline
 jp_stock,7203.T,buy_and_hold,2026-12-21,1.0,0.9813828571428571,0.03802051901025938,0.0,baseline
+jp_stock,7203.T,buy_and_hold,2026-12-22,1.0,1.0193258571428572,0.03866279069767442,0.0,baseline
 jp_stock,7203.T,sma_trend,2026-12-07,1.0,0.9939354285714287,-0.006064571428571308,0.0015,baseline
 jp_stock,7203.T,sma_trend,2026-12-08,1.0,0.9753918571428574,-0.018656716417910335,0.0,baseline
 jp_stock,7203.T,sma_trend,2026-12-09,1.0,0.960842285714286,-0.014916642293068105,0.0,baseline
@@ -137,6 +150,7 @@ jp_stock,7203.T,sma_trend,2026-12-16,1.0,0.9468632857142858,-0.03207932341790609
 jp_stock,7203.T,sma_trend,2026-12-17,1.0,0.933740142857143,-0.013859596263934848,0.0,baseline
 jp_stock,7203.T,sma_trend,2026-12-18,1.0,0.9454368571428573,0.01252673388328751,0.0,baseline
 jp_stock,7203.T,sma_trend,2026-12-21,1.0,0.9813828571428571,0.03802051901025938,0.0,baseline
+jp_stock,7203.T,sma_trend,2026-12-22,1.0,1.0193258571428572,0.03866279069767442,0.0,baseline
 jp_stock,7203.T,donchian_breakout,2026-12-08,1.0,0.9784670392662654,-0.021532960733734563,0.0015,baseline
 jp_stock,7203.T,donchian_breakout,2026-12-09,1.0,0.963871596445973,-0.014916642293068216,0.0,baseline
 jp_stock,7203.T,donchian_breakout,2026-12-10,1.0,0.9653025222126682,0.0014845605700710696,0.0,baseline
@@ -147,6 +161,7 @@ jp_stock,7203.T,donchian_breakout,2026-12-16,1.0,0.9498485239323587,-0.032079323
 jp_stock,7203.T,donchian_breakout,2026-12-17,0.0,0.9444231688879334,-0.005711810786381388,0.0015,baseline
 jp_stock,7203.T,donchian_breakout,2026-12-18,0.0,0.9444231688879334,0.0,0.0,baseline
 jp_stock,7203.T,donchian_breakout,2026-12-21,0.0,0.9444231688879334,0.0,0.0,baseline
+jp_stock,7203.T,donchian_breakout,2026-12-22,0.0,0.9444231688879334,0.0,0.0,baseline
 jp_stock,7203.T,rsi_reversion,2026-12-08,0.0,1.0,0.0,0.0,baseline
 jp_stock,7203.T,rsi_reversion,2026-12-09,0.0,1.0,0.0,0.0,baseline
 jp_stock,7203.T,rsi_reversion,2026-12-10,0.0,1.0,0.0,0.0,baseline
@@ -157,6 +172,7 @@ jp_stock,7203.T,rsi_reversion,2026-12-16,0.0,1.0,0.0,0.0,baseline
 jp_stock,7203.T,rsi_reversion,2026-12-17,0.0,1.0,0.0,0.0,baseline
 jp_stock,7203.T,rsi_reversion,2026-12-18,0.0,1.0,0.0,0.0,baseline
 jp_stock,7203.T,rsi_reversion,2026-12-21,0.0,1.0,0.0,0.0,baseline
+jp_stock,7203.T,rsi_reversion,2026-12-22,0.0,1.0,0.0,0.0,baseline
 jp_stock,7203.T,monthly_momentum,2026-12-08,1.0,0.9784670392662654,-0.021532960733734563,0.0015,baseline
 jp_stock,7203.T,monthly_momentum,2026-12-09,1.0,0.963871596445973,-0.014916642293068216,0.0,baseline
 jp_stock,7203.T,monthly_momentum,2026-12-10,1.0,0.9653025222126682,0.0014845605700710696,0.0,baseline
@@ -167,12 +183,14 @@ jp_stock,7203.T,monthly_momentum,2026-12-16,1.0,0.9498485239323587,-0.0320793234
 jp_stock,7203.T,monthly_momentum,2026-12-17,1.0,0.9366840068787617,-0.013859596263934959,0.0,baseline
 jp_stock,7203.T,monthly_momentum,2026-12-18,1.0,0.9484175981656633,0.012526733883287289,0.0,baseline
 jp_stock,7203.T,monthly_momentum,2026-12-21,1.0,0.9844769274863853,0.03802051901025916,0.0,baseline
+jp_stock,7203.T,monthly_momentum,2026-12-22,1.0,1.022539552880481,0.03866279069767442,0.0,baseline
 jp_stock,7203.T,random_hold_s1,2026-12-14,1.0,1.0072587719298247,0.007258771929824714,0.0015,baseline
 jp_stock,7203.T,random_hold_s1,2026-12-15,0.0,1.00574788377193,-0.0014999999999999458,0.0015,baseline
 jp_stock,7203.T,random_hold_s1,2026-12-16,0.0,1.00574788377193,0.0,0.0,baseline
 jp_stock,7203.T,random_hold_s1,2026-12-17,0.0,1.00574788377193,0.0,0.0,baseline
 jp_stock,7203.T,random_hold_s1,2026-12-18,0.0,1.00574788377193,0.0,0.0,baseline
 jp_stock,7203.T,random_hold_s1,2026-12-21,0.0,1.00574788377193,0.0,0.0,baseline
+jp_stock,7203.T,random_hold_s1,2026-12-22,0.0,1.00574788377193,0.0,0.0,baseline
 jp_stock,6758.T,buy_and_hold,2026-12-07,1.0,0.9959144303201507,-0.004085569679849299,0.0015,baseline
 jp_stock,6758.T,buy_and_hold,2026-12-08,1.0,0.9839267890772129,-0.012036818503658231,0.0,baseline
 jp_stock,6758.T,buy_and_hold,2026-12-09,1.0,0.9872175141242939,0.0033444816053511683,0.0,baseline
@@ -184,6 +202,7 @@ jp_stock,6758.T,buy_and_hold,2026-12-16,1.0,0.9449081920903957,-0.03155866056371
 jp_stock,6758.T,buy_and_hold,2026-12-17,1.0,0.9533700564971753,0.008955223880596996,0.0,baseline
 jp_stock,6758.T,buy_and_hold,2026-12-18,1.0,0.9599515065913373,0.006903353057199357,0.0,baseline
 jp_stock,6758.T,buy_and_hold,2026-12-21,1.0,0.987217514124294,0.028403525954946218,0.0,baseline
+jp_stock,6758.T,buy_and_hold,2026-12-22,1.0,1.0008505178907723,0.013809523809523716,0.0,baseline
 jp_stock,6758.T,sma_trend,2026-12-07,1.0,0.9959144303201507,-0.004085569679849299,0.0015,baseline
 jp_stock,6758.T,sma_trend,2026-12-08,1.0,0.9839267890772129,-0.012036818503658231,0.0,baseline
 jp_stock,6758.T,sma_trend,2026-12-09,1.0,0.9872175141242939,0.0033444816053511683,0.0,baseline
@@ -195,6 +214,7 @@ jp_stock,6758.T,sma_trend,2026-12-16,1.0,0.9449081920903957,-0.0315586605637197,
 jp_stock,6758.T,sma_trend,2026-12-17,1.0,0.9533700564971753,0.008955223880596996,0.0,baseline
 jp_stock,6758.T,sma_trend,2026-12-18,1.0,0.9599515065913373,0.006903353057199357,0.0,baseline
 jp_stock,6758.T,sma_trend,2026-12-21,1.0,0.987217514124294,0.028403525954946218,0.0,baseline
+jp_stock,6758.T,sma_trend,2026-12-22,1.0,1.0008505178907723,0.013809523809523716,0.0,baseline
 jp_stock,6758.T,donchian_breakout,2026-12-08,1.0,0.9864812367240973,-0.013518763275902734,0.0015,baseline
 jp_stock,6758.T,donchian_breakout,2026-12-09,1.0,0.9897805050743451,0.0033444816053511683,0.0,baseline
 jp_stock,6758.T,donchian_breakout,2026-12-10,1.0,0.9704562190228938,-0.019523809523809388,0.0,baseline
@@ -205,6 +225,7 @@ jp_stock,6758.T,donchian_breakout,2026-12-16,0.0,0.9626472043308948,0.0,0.0,base
 jp_stock,6758.T,donchian_breakout,2026-12-17,0.0,0.9626472043308948,0.0,0.0,baseline
 jp_stock,6758.T,donchian_breakout,2026-12-18,0.0,0.9626472043308948,0.0,0.0,baseline
 jp_stock,6758.T,donchian_breakout,2026-12-21,0.0,0.9626472043308948,0.0,0.0,baseline
+jp_stock,6758.T,donchian_breakout,2026-12-22,0.0,0.9626472043308948,0.0,0.0,baseline
 jp_stock,6758.T,rsi_reversion,2026-12-08,0.0,1.0,0.0,0.0,baseline
 jp_stock,6758.T,rsi_reversion,2026-12-09,0.0,1.0,0.0,0.0,baseline
 jp_stock,6758.T,rsi_reversion,2026-12-10,0.0,1.0,0.0,0.0,baseline
@@ -215,6 +236,7 @@ jp_stock,6758.T,rsi_reversion,2026-12-16,0.0,1.0,0.0,0.0,baseline
 jp_stock,6758.T,rsi_reversion,2026-12-17,0.0,1.0,0.0,0.0,baseline
 jp_stock,6758.T,rsi_reversion,2026-12-18,0.0,1.0,0.0,0.0,baseline
 jp_stock,6758.T,rsi_reversion,2026-12-21,0.0,1.0,0.0,0.0,baseline
+jp_stock,6758.T,rsi_reversion,2026-12-22,0.0,1.0,0.0,0.0,baseline
 jp_stock,6758.T,monthly_momentum,2026-12-08,0.0,1.0,0.0,0.0,baseline
 jp_stock,6758.T,monthly_momentum,2026-12-09,0.0,1.0,0.0,0.0,baseline
 jp_stock,6758.T,monthly_momentum,2026-12-10,0.0,1.0,0.0,0.0,baseline
@@ -225,12 +247,14 @@ jp_stock,6758.T,monthly_momentum,2026-12-16,0.0,1.0,0.0,0.0,baseline
 jp_stock,6758.T,monthly_momentum,2026-12-17,0.0,1.0,0.0,0.0,baseline
 jp_stock,6758.T,monthly_momentum,2026-12-18,0.0,1.0,0.0,0.0,baseline
 jp_stock,6758.T,monthly_momentum,2026-12-21,0.0,1.0,0.0,0.0,baseline
+jp_stock,6758.T,monthly_momentum,2026-12-22,0.0,1.0,0.0,0.0,baseline
 jp_stock,6758.T,random_hold_s1,2026-12-14,0.0,1.0,0.0,0.0,baseline
 jp_stock,6758.T,random_hold_s1,2026-12-15,0.0,1.0,0.0,0.0,baseline
 jp_stock,6758.T,random_hold_s1,2026-12-16,0.0,1.0,0.0,0.0,baseline
 jp_stock,6758.T,random_hold_s1,2026-12-17,0.0,1.0,0.0,0.0,baseline
 jp_stock,6758.T,random_hold_s1,2026-12-18,0.0,1.0,0.0,0.0,baseline
 jp_stock,6758.T,random_hold_s1,2026-12-21,0.0,1.0,0.0,0.0,baseline
+jp_stock,6758.T,random_hold_s1,2026-12-22,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,buy_and_hold,2026-12-07,1.0,0.9811744292237444,-0.018825570776255574,0.0015,baseline
 jp_stock,8306.T,buy_and_hold,2026-12-08,1.0,0.989989193302892,0.008983890954151086,0.0,baseline
 jp_stock,8306.T,buy_and_hold,2026-12-09,1.0,0.9626330289193304,-0.027632790911882088,0.0,baseline
@@ -242,6 +266,7 @@ jp_stock,8306.T,buy_and_hold,2026-12-16,1.0,0.8877075342465754,-0.01351123121094
 jp_stock,8306.T,buy_and_hold,2026-12-17,1.0,0.9095924657534248,0.024653312788905923,0.0,baseline
 jp_stock,8306.T,buy_and_hold,2026-12-18,1.0,0.9111122526636226,0.0016708437761068229,0.0,baseline
 jp_stock,8306.T,buy_and_hold,2026-12-21,1.0,0.925854185692542,0.01618015012510421,0.0,baseline
+jp_stock,8306.T,buy_and_hold,2026-12-22,1.0,0.9246383561643837,-0.0013131976362441566,0.0,baseline
 jp_stock,8306.T,sma_trend,2026-12-07,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,sma_trend,2026-12-08,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,sma_trend,2026-12-09,0.0,1.0,0.0,0.0,baseline
@@ -253,6 +278,7 @@ jp_stock,8306.T,sma_trend,2026-12-16,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,sma_trend,2026-12-17,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,sma_trend,2026-12-18,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,sma_trend,2026-12-21,0.0,1.0,0.0,0.0,baseline
+jp_stock,8306.T,sma_trend,2026-12-22,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,donchian_breakout,2026-12-08,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,donchian_breakout,2026-12-09,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,donchian_breakout,2026-12-10,0.0,1.0,0.0,0.0,baseline
@@ -263,6 +289,7 @@ jp_stock,8306.T,donchian_breakout,2026-12-16,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,donchian_breakout,2026-12-17,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,donchian_breakout,2026-12-18,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,donchian_breakout,2026-12-21,0.0,1.0,0.0,0.0,baseline
+jp_stock,8306.T,donchian_breakout,2026-12-22,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,rsi_reversion,2026-12-08,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,rsi_reversion,2026-12-09,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,rsi_reversion,2026-12-10,0.0,1.0,0.0,0.0,baseline
@@ -273,6 +300,7 @@ jp_stock,8306.T,rsi_reversion,2026-12-16,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,rsi_reversion,2026-12-17,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,rsi_reversion,2026-12-18,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,rsi_reversion,2026-12-21,0.0,1.0,0.0,0.0,baseline
+jp_stock,8306.T,rsi_reversion,2026-12-22,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,monthly_momentum,2026-12-08,1.0,1.017876212832551,0.01787621283255092,0.0015,baseline
 jp_stock,8306.T,monthly_momentum,2026-12-09,1.0,0.9897494522691708,-0.027632790911881977,0.0,baseline
 jp_stock,8306.T,monthly_momentum,2026-12-10,1.0,0.9950622848200316,0.005367856015156436,0.0,baseline
@@ -283,12 +311,14 @@ jp_stock,8306.T,monthly_momentum,2026-12-16,1.0,0.9127133802816904,-0.0135112312
 jp_stock,8306.T,monthly_momentum,2026-12-17,1.0,0.9352147887323946,0.024653312788905923,0.0,baseline
 jp_stock,8306.T,monthly_momentum,2026-12-18,1.0,0.9367773865414714,0.001670843776107045,0.0,baseline
 jp_stock,8306.T,monthly_momentum,2026-12-21,1.0,0.9519345852895151,0.01618015012510421,0.0,baseline
+jp_stock,8306.T,monthly_momentum,2026-12-22,1.0,0.9506845070422538,-0.0013131976362442677,0.0,baseline
 jp_stock,8306.T,random_hold_s1,2026-12-14,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,random_hold_s1,2026-12-15,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,random_hold_s1,2026-12-16,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,random_hold_s1,2026-12-17,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,random_hold_s1,2026-12-18,0.0,1.0,0.0,0.0,baseline
 jp_stock,8306.T,random_hold_s1,2026-12-21,0.0,1.0,0.0,0.0,baseline
+jp_stock,8306.T,random_hold_s1,2026-12-22,0.0,1.0,0.0,0.0,baseline
 us_stock,SPY,buy_and_hold,2026-12-07,1.0,0.9938731468041797,-0.006126853195820292,0.001,baseline
 us_stock,SPY,buy_and_hold,2026-12-08,1.0,0.9983109387392376,0.004465149249003986,0.0,baseline
 us_stock,SPY,buy_and_hold,2026-12-09,1.0,0.9988484360642236,0.0005384067269309512,0.0,baseline
@@ -532,6 +562,7 @@ fx,USDJPY=X,buy_and_hold,2026-12-16,1.0,1.0058286979134539,0.0001916757992512785
 fx,USDJPY=X,buy_and_hold,2026-12-17,1.0,1.0080107687525806,0.0021694259108466785,0.0,baseline
 fx,USDJPY=X,buy_and_hold,2026-12-18,1.0,1.003982337577291,-0.003996416804430414,0.0,baseline
 fx,USDJPY=X,buy_and_hold,2026-12-21,1.0,1.0051945569944627,0.0012074110985826891,0.0,baseline
+fx,USDJPY=X,buy_and_hold,2026-12-22,1.0,1.0052008177724212,6.228424054732784e-06,0.0,baseline
 fx,USDJPY=X,sma_trend,2026-12-07,1.0,0.9992824853960738,-0.000717514603926217,0.0005,baseline
 fx,USDJPY=X,sma_trend,2026-12-08,1.0,0.99674601658038,-0.0025382900758922355,0.0,baseline
 fx,USDJPY=X,sma_trend,2026-12-09,1.0,0.9992451104488663,0.0025072524263103357,0.0,baseline
@@ -543,6 +574,7 @@ fx,USDJPY=X,sma_trend,2026-12-16,1.0,1.0058286979134539,0.00019167579925127853,0
 fx,USDJPY=X,sma_trend,2026-12-17,1.0,1.0080107687525806,0.0021694259108466785,0.0,baseline
 fx,USDJPY=X,sma_trend,2026-12-18,1.0,1.003982337577291,-0.003996416804430414,0.0,baseline
 fx,USDJPY=X,sma_trend,2026-12-21,1.0,1.0051945569944627,0.0012074110985826891,0.0,baseline
+fx,USDJPY=X,sma_trend,2026-12-22,1.0,1.0052008177724212,6.228424054732784e-06,0.0,baseline
 fx,USDJPY=X,donchian_breakout,2026-12-08,1.0,0.9998929146583071,-0.00010708534169290296,0.0005,baseline
 fx,USDJPY=X,donchian_breakout,2026-12-09,1.0,1.0023998985946347,0.0025072524263103357,0.0,baseline
 fx,USDJPY=X,donchian_breakout,2026-12-10,1.0,1.0046450028652658,0.0022397291477969095,0.0,baseline
@@ -553,6 +585,7 @@ fx,USDJPY=X,donchian_breakout,2026-12-16,1.0,1.00900427157368,0.0001916757992512
 fx,USDJPY=X,donchian_breakout,2026-12-17,1.0,1.011193231584587,0.0021694259108469005,0.0,baseline
 fx,USDJPY=X,donchian_breakout,2026-12-18,1.0,1.0071520819613562,-0.003996416804430303,0.0,baseline
 fx,USDJPY=X,donchian_breakout,2026-12-21,1.0,1.008368128563077,0.0012074110985826891,0.0,baseline
+fx,USDJPY=X,donchian_breakout,2026-12-22,1.0,1.0083744091073852,6.228424054954829e-06,0.0,baseline
 fx,USDJPY=X,rsi_reversion,2026-12-08,0.0,1.0,0.0,0.0,baseline
 fx,USDJPY=X,rsi_reversion,2026-12-09,0.0,1.0,0.0,0.0,baseline
 fx,USDJPY=X,rsi_reversion,2026-12-10,0.0,1.0,0.0,0.0,baseline
@@ -563,6 +596,7 @@ fx,USDJPY=X,rsi_reversion,2026-12-16,0.0,1.0,0.0,0.0,baseline
 fx,USDJPY=X,rsi_reversion,2026-12-17,0.0,1.0,0.0,0.0,baseline
 fx,USDJPY=X,rsi_reversion,2026-12-18,-1.0,0.9993576635313984,-0.0006423364686015676,0.0005,baseline
 fx,USDJPY=X,rsi_reversion,2026-12-21,-1.0,0.9981505307481989,-0.0012079086669870565,0.0,baseline
+fx,USDJPY=X,rsi_reversion,2026-12-22,-1.0,0.9981443069628678,-6.235317358882497e-06,0.0,baseline
 fx,USDJPY=X,monthly_momentum,2026-12-08,1.0,0.9998929146583071,-0.00010708534169290296,0.0005,baseline
 fx,USDJPY=X,monthly_momentum,2026-12-09,1.0,1.0023998985946347,0.0025072524263103357,0.0,baseline
 fx,USDJPY=X,monthly_momentum,2026-12-10,1.0,1.0046450028652658,0.0022397291477969095,0.0,baseline
@@ -573,12 +607,14 @@ fx,USDJPY=X,monthly_momentum,2026-12-16,1.0,1.00900427157368,0.00019167579925127
 fx,USDJPY=X,monthly_momentum,2026-12-17,1.0,1.011193231584587,0.0021694259108469005,0.0,baseline
 fx,USDJPY=X,monthly_momentum,2026-12-18,1.0,1.0071520819613562,-0.003996416804430303,0.0,baseline
 fx,USDJPY=X,monthly_momentum,2026-12-21,1.0,1.008368128563077,0.0012074110985826891,0.0,baseline
+fx,USDJPY=X,monthly_momentum,2026-12-22,1.0,1.0083744091073852,6.228424054954829e-06,0.0,baseline
 fx,USDJPY=X,random_hold_s1,2026-12-14,0.0,1.0,0.0,0.0,baseline
 fx,USDJPY=X,random_hold_s1,2026-12-15,0.0,1.0,0.0,0.0,baseline
 fx,USDJPY=X,random_hold_s1,2026-12-16,0.0,1.0,0.0,0.0,baseline
 fx,USDJPY=X,random_hold_s1,2026-12-17,0.0,1.0,0.0,0.0,baseline
 fx,USDJPY=X,random_hold_s1,2026-12-18,0.0,1.0,0.0,0.0,baseline
 fx,USDJPY=X,random_hold_s1,2026-12-21,0.0,1.0,0.0,0.0,baseline
+fx,USDJPY=X,random_hold_s1,2026-12-22,0.0,1.0,0.0,0.0,baseline
 fx,EURUSD=X,buy_and_hold,2026-12-07,1.0,0.9995973412758308,-0.00040265872416922477,0.0005,baseline
 fx,EURUSD=X,buy_and_hold,2026-12-08,1.0,1.0042049751512354,0.004609489926737709,0.0,baseline
 fx,EURUSD=X,buy_and_hold,2026-12-09,1.0,1.0037030729620544,-0.0004998005403283878,0.0,baseline
@@ -591,6 +627,7 @@ fx,EURUSD=X,buy_and_hold,2026-12-17,1.0,0.9857510953617481,-0.008174427374055604
 fx,EURUSD=X,buy_and_hold,2026-12-18,1.0,0.9911986831421711,0.0055263319574845315,0.0,baseline
 fx,EURUSD=X,buy_and_hold,2026-12-19,1.0,0.985498712777807,-0.00575058306806342,0.0,baseline
 fx,EURUSD=X,buy_and_hold,2026-12-21,1.0,0.986572329790645,0.001089414931666255,0.0,baseline
+fx,EURUSD=X,buy_and_hold,2026-12-22,1.0,0.9889806454509303,0.0024410938636363344,0.0,baseline
 fx,EURUSD=X,sma_trend,2026-12-07,-1.0,0.9994026587241693,-0.0005973412758306651,0.0005,baseline
 fx,EURUSD=X,sma_trend,2026-12-08,-1.0,0.9947945800467143,-0.004610832918273133,0.0,baseline
 fx,EURUSD=X,sma_trend,2026-12-09,-1.0,0.9952916918122409,0.0004997129814512391,0.0,baseline
@@ -603,6 +640,7 @@ fx,EURUSD=X,sma_trend,2026-12-17,-1.0,1.0131891834229012,0.008175121367348437,0.
 fx,EURUSD=X,sma_trend,2026-12-18,-1.0,1.007587336527412,-0.005528924890970788,0.0,baseline
 fx,EURUSD=X,sma_trend,2026-12-19,-1.0,1.0133815512044417,0.005750583068063531,0.0,baseline
 fx,EURUSD=X,sma_trend,2026-12-21,-1.0,1.012277922773802,-0.0010890551829447759,0.0,baseline
+fx,EURUSD=X,sma_trend,2026-12-22,-1.0,1.0098080761007537,-0.002439889893360858,0.0,baseline
 fx,EURUSD=X,donchian_breakout,2026-12-08,-1.0,0.9996412526928459,-0.00035874730715412806,0.0005,baseline
 fx,EURUSD=X,donchian_breakout,2026-12-09,-1.0,1.0001407864036105,0.0004997129814510171,0.0,baseline
 fx,EURUSD=X,donchian_breakout,2026-12-10,-1.0,0.9977449299920195,-0.0023955191550644184,0.0,baseline
@@ -614,6 +652,7 @@ fx,EURUSD=X,donchian_breakout,2026-12-17,-1.0,1.0181254751952404,0.0081751213673
 fx,EURUSD=X,donchian_breakout,2026-12-18,-1.0,1.0124963359133021,-0.005528924890970677,0.0,baseline
 fx,EURUSD=X,donchian_breakout,2026-12-19,-1.0,1.0183187801990816,0.005750583068063531,0.0,baseline
 fx,EURUSD=X,donchian_breakout,2026-12-21,-1.0,1.0172097748536157,-0.001089055182944887,0.0,baseline
+fx,EURUSD=X,donchian_breakout,2026-12-22,-1.0,1.0147278950045227,-0.002439889893360747,0.0,baseline
 fx,EURUSD=X,rsi_reversion,2026-12-08,1.0,0.9993587473071542,-0.0006412526928457618,0.0005,baseline
 fx,EURUSD=X,rsi_reversion,2026-12-09,1.0,0.9988592672652682,-0.0004998005403283878,0.0,baseline
 fx,EURUSD=X,rsi_reversion,2026-12-10,1.0,1.0012527826393087,0.0023962488535482773,0.0,baseline
@@ -625,6 +664,7 @@ fx,EURUSD=X,rsi_reversion,2026-12-17,1.0,0.9809939247403258,-0.00817442737405560
 fx,EURUSD=X,rsi_reversion,2026-12-18,1.0,0.9864152228167163,0.0055263319574845315,0.0,baseline
 fx,EURUSD=X,rsi_reversion,2026-12-19,1.0,0.9807427601383065,-0.00575058306806342,0.0,baseline
 fx,EURUSD=X,rsi_reversion,2026-12-21,1.0,0.9818111959453247,0.001089414931666255,0.0,baseline
+fx,EURUSD=X,rsi_reversion,2026-12-22,1.0,0.9842078892309963,0.0024410938636363344,0.0,baseline
 fx,EURUSD=X,monthly_momentum,2026-12-08,-1.0,0.9996412526928459,-0.00035874730715412806,0.0005,baseline
 fx,EURUSD=X,monthly_momentum,2026-12-09,-1.0,1.0001407864036105,0.0004997129814510171,0.0,baseline
 fx,EURUSD=X,monthly_momentum,2026-12-10,-1.0,0.9977449299920195,-0.0023955191550644184,0.0,baseline
@@ -636,6 +676,7 @@ fx,EURUSD=X,monthly_momentum,2026-12-17,-1.0,1.0181254751952404,0.00817512136734
 fx,EURUSD=X,monthly_momentum,2026-12-18,-1.0,1.0124963359133021,-0.005528924890970677,0.0,baseline
 fx,EURUSD=X,monthly_momentum,2026-12-19,-1.0,1.0183187801990816,0.005750583068063531,0.0,baseline
 fx,EURUSD=X,monthly_momentum,2026-12-21,-1.0,1.0172097748536157,-0.001089055182944887,0.0,baseline
+fx,EURUSD=X,monthly_momentum,2026-12-22,-1.0,1.0147278950045227,-0.002439889893360747,0.0,baseline
 fx,EURUSD=X,random_hold_s1,2026-12-14,1.0,0.9994030097599109,-0.0005969902400890792,0.0005,baseline
 fx,EURUSD=X,random_hold_s1,2026-12-15,1.0,0.9955377608980441,-0.0038675577561001484,0.0,baseline
 fx,EURUSD=X,random_hold_s1,2026-12-16,1.0,0.9970586739111961,0.001527730110186809,0.0,baseline
@@ -643,6 +684,7 @@ fx,EURUSD=X,random_hold_s1,2026-12-17,1.0,0.9889082901936368,-0.0081744273740556
 fx,EURUSD=X,random_hold_s1,2026-12-18,1.0,0.9943733256807552,0.0055263319574845315,0.0,baseline
 fx,EURUSD=X,random_hold_s1,2026-12-19,1.0,0.9886550992707616,-0.00575058306806342,0.0,baseline
 fx,EURUSD=X,random_hold_s1,2026-12-21,1.0,0.9897321548981751,0.001089414931666255,0.0,baseline
+fx,EURUSD=X,random_hold_s1,2026-12-22,1.0,0.9921481839881406,0.0024410938636363344,0.0,baseline
 fx,EURJPY=X,buy_and_hold,2026-12-05,1.0,0.9995,-0.0004999999999999449,0.0005,baseline
 fx,EURJPY=X,buy_and_hold,2026-12-07,1.0,1.0034576429226698,0.003959622734036827,0.0,baseline
 fx,EURJPY=X,buy_and_hold,2026-12-08,1.0,1.0055633152993382,0.002098416800668801,0.0,baseline
@@ -656,6 +698,7 @@ fx,EURJPY=X,buy_and_hold,2026-12-17,1.0,0.9982365965739993,-0.006031605007182361
 fx,EURJPY=X,buy_and_hold,2026-12-18,1.0,0.9997076622548736,0.0014736643456301213,0.0,baseline
 fx,EURJPY=X,buy_and_hold,2026-12-19,1.0,0.9940481395638873,-0.005661177666900219,0.0,baseline
 fx,EURJPY=X,buy_and_hold,2026-12-21,1.0,0.9962577751126647,0.002222865735402646,0.0,baseline
+fx,EURJPY=X,buy_and_hold,2026-12-22,1.0,0.9985019183358425,0.0022525728573852266,0.0,baseline
 fx,EURJPY=X,sma_trend,2026-12-05,-1.0,0.9995,-0.0004999999999999449,0.0005,baseline
 fx,EURJPY=X,sma_trend,2026-12-07,-1.0,0.9955411784124816,-0.003960801988512785,0.0,baseline
 fx,EURJPY=X,sma_trend,2026-12-08,-1.0,0.9934530818377412,-0.0020974487243914375,0.0,baseline
@@ -669,6 +712,7 @@ fx,EURJPY=X,sma_trend,2026-12-17,-1.0,1.0005970093451182,0.006030900462397515,0.
 fx,EURJPY=X,sma_trend,2026-12-18,-1.0,0.9991229025817226,-0.0014732272329699425,0.0,baseline
 fx,EURJPY=X,sma_trend,2026-12-19,-1.0,1.0047791148443068,0.005661177666900219,0.0,baseline
 fx,EURJPY=X,sma_trend,2026-12-21,-1.0,1.002545778473662,-0.0022227137662896856,0.0,baseline
+fx,EURJPY=X,sma_trend,2026-12-22,-1.0,1.0002875229606372,-0.002252521093313975,0.0,baseline
 fx,EURJPY=X,donchian_breakout,2026-12-08,-1.0,0.9992362084648865,-0.0007637915351135227,0.0005,baseline
 fx,EURJPY=X,donchian_breakout,2026-12-09,-1.0,0.9972574508237688,-0.0019802701546990376,0.0,baseline
 fx,EURJPY=X,donchian_breakout,2026-12-10,-1.0,0.9926620413224526,-0.0046080472976364195,0.0,baseline
@@ -680,6 +724,7 @@ fx,EURJPY=X,donchian_breakout,2026-12-17,-1.0,1.0064217224730716,0.0060309004623
 fx,EURJPY=X,donchian_breakout,2026-12-18,-1.0,1.004939034583672,-0.0014732272329697205,0.0,baseline
 fx,EURJPY=X,donchian_breakout,2026-12-19,-1.0,1.0106281730028532,0.005661177666900219,0.0,baseline
 fx,EURJPY=X,donchian_breakout,2026-12-21,-1.0,1.0083818358501195,-0.0022227137662897967,0.0,baseline
+fx,EURJPY=X,donchian_breakout,2026-12-22,-1.0,1.0061104344947525,-0.002252521093313975,0.0,baseline
 fx,EURJPY=X,rsi_reversion,2026-12-08,1.0,0.9997637915351136,-0.00023620846488636715,0.0005,baseline
 fx,EURJPY=X,rsi_reversion,2026-12-09,1.0,1.001742665658842,0.001979341660983458,0.0,baseline
 fx,EURJPY=X,rsi_reversion,2026-12-10,1.0,1.0063600677882334,0.004609369539386288,0.0,baseline
@@ -691,6 +736,7 @@ fx,EURJPY=X,rsi_reversion,2026-12-17,0.0,0.996993672426238,0.0,0.0,baseline
 fx,EURJPY=X,rsi_reversion,2026-12-18,0.0,0.996993672426238,0.0,0.0,baseline
 fx,EURJPY=X,rsi_reversion,2026-12-19,0.0,0.996993672426238,0.0,0.0,baseline
 fx,EURJPY=X,rsi_reversion,2026-12-21,0.0,0.996993672426238,0.0,0.0,baseline
+fx,EURJPY=X,rsi_reversion,2026-12-22,0.0,0.996993672426238,0.0,0.0,baseline
 fx,EURJPY=X,monthly_momentum,2026-12-08,-1.0,0.9992362084648865,-0.0007637915351135227,0.0005,baseline
 fx,EURJPY=X,monthly_momentum,2026-12-09,-1.0,0.9972574508237688,-0.0019802701546990376,0.0,baseline
 fx,EURJPY=X,monthly_momentum,2026-12-10,-1.0,0.9926620413224526,-0.0046080472976364195,0.0,baseline
@@ -702,6 +748,7 @@ fx,EURJPY=X,monthly_momentum,2026-12-17,-1.0,1.0064217224730716,0.00603090046239
 fx,EURJPY=X,monthly_momentum,2026-12-18,-1.0,1.004939034583672,-0.0014732272329697205,0.0,baseline
 fx,EURJPY=X,monthly_momentum,2026-12-19,-1.0,1.0106281730028532,0.005661177666900219,0.0,baseline
 fx,EURJPY=X,monthly_momentum,2026-12-21,-1.0,1.0083818358501195,-0.0022227137662897967,0.0,baseline
+fx,EURJPY=X,monthly_momentum,2026-12-22,-1.0,1.0061104344947525,-0.002252521093313975,0.0,baseline
 fx,EURJPY=X,random_hold_s1,2026-12-14,0.0,1.0,0.0,0.0,baseline
 fx,EURJPY=X,random_hold_s1,2026-12-15,0.0,1.0,0.0,0.0,baseline
 fx,EURJPY=X,random_hold_s1,2026-12-16,0.0,1.0,0.0,0.0,baseline
@@ -709,6 +756,7 @@ fx,EURJPY=X,random_hold_s1,2026-12-17,0.0,1.0,0.0,0.0,baseline
 fx,EURJPY=X,random_hold_s1,2026-12-18,0.0,1.0,0.0,0.0,baseline
 fx,EURJPY=X,random_hold_s1,2026-12-19,0.0,1.0,0.0,0.0,baseline
 fx,EURJPY=X,random_hold_s1,2026-12-21,0.0,1.0,0.0,0.0,baseline
+fx,EURJPY=X,random_hold_s1,2026-12-22,0.0,1.0,0.0,0.0,baseline
 fx,AUDJPY=X,buy_and_hold,2026-12-07,1.0,0.9990847492145587,-0.0009152507854413017,0.0005,baseline
 fx,AUDJPY=X,buy_and_hold,2026-12-08,1.0,0.9953096177025238,-0.003778589869380733,0.0,baseline
 fx,AUDJPY=X,buy_and_hold,2026-12-09,1.0,0.997669065896965,0.002370567060215434,0.0,baseline
@@ -720,6 +768,7 @@ fx,AUDJPY=X,buy_and_hold,2026-12-16,1.0,0.9817852733248043,-0.003496416102238386
 fx,AUDJPY=X,buy_and_hold,2026-12-17,1.0,0.9780951072934043,-0.0037586284207576925,0.0,baseline
 fx,AUDJPY=X,buy_and_hold,2026-12-18,1.0,0.9823893202884021,0.004390383882893367,0.0,baseline
 fx,AUDJPY=X,buy_and_hold,2026-12-21,1.0,0.9864003390161652,0.004082921755079294,0.0,baseline
+fx,AUDJPY=X,buy_and_hold,2026-12-22,1.0,0.9908832761846746,0.004544744148182955,0.0,baseline
 fx,AUDJPY=X,sma_trend,2026-12-07,-1.0,0.9999152507854414,-8.474921455858819e-05,0.0005,baseline
 fx,AUDJPY=X,sma_trend,2026-12-08,-1.0,1.0036900195360854,0.0037750886864449384,0.0,baseline
 fx,AUDJPY=X,sma_trend,2026-12-09,-1.0,1.0013101880507818,-0.002371082145863679,0.0,baseline
@@ -731,6 +780,7 @@ fx,AUDJPY=X,sma_trend,2026-12-16,-1.0,1.0171943404855952,0.003492420434365373,0.
 fx,AUDJPY=X,sma_trend,2026-12-17,-1.0,1.0210162061464845,0.0037572620184505023,0.0,baseline
 fx,AUDJPY=X,sma_trend,2026-12-18,-1.0,1.0165343131713682,-0.004389639408400536,0.0,baseline
 fx,AUDJPY=X,sma_trend,2026-12-21,-1.0,1.012383070102695,-0.004083721537861518,0.0,baseline
+fx,AUDJPY=X,sma_trend,2026-12-22,-1.0,1.0077830734543645,-0.0045437313050522565,0.0,baseline
 fx,AUDJPY=X,donchian_breakout,2026-12-08,-1.0,0.9990828269072075,-0.0009171730927924893,0.0005,baseline
 fx,AUDJPY=X,donchian_breakout,2026-12-09,-1.0,0.9967139194540888,-0.002371082145863679,0.0,baseline
 fx,AUDJPY=X,donchian_breakout,2026-12-10,-1.0,0.9908622794513757,-0.005870932359325454,0.0,baseline
@@ -741,6 +791,7 @@ fx,AUDJPY=X,donchian_breakout,2026-12-16,-1.0,1.012525159586708,0.00349242043436
 fx,AUDJPY=X,donchian_breakout,2026-12-17,-1.0,1.0163294819115485,0.0037572620184502803,0.0,baseline
 fx,AUDJPY=X,donchian_breakout,2026-12-18,-1.0,1.01186816196583,-0.004389639408400758,0.0,baseline
 fx,AUDJPY=X,donchian_breakout,2026-12-21,-1.0,1.007735974159334,-0.004083721537861518,0.0,baseline
+fx,AUDJPY=X,donchian_breakout,2026-12-22,-1.0,1.003157092666319,-0.0045437313050521455,0.0,baseline
 fx,AUDJPY=X,rsi_reversion,2026-12-08,1.0,0.9999171730927926,-8.28269072074006e-05,0.0005,baseline
 fx,AUDJPY=X,rsi_reversion,2026-12-09,1.0,1.0022875438062702,0.002370567060215434,0.0,baseline
 fx,AUDJPY=X,rsi_reversion,2026-12-10,1.0,1.0081755654918847,0.005874583318928872,0.0,baseline
@@ -751,6 +802,7 @@ fx,AUDJPY=X,rsi_reversion,2026-12-16,1.0,0.9863302208946231,-0.00349641610223827
 fx,AUDJPY=X,rsi_reversion,2026-12-17,1.0,0.9826229720941164,-0.0037586284207575815,0.0,baseline
 fx,AUDJPY=X,rsi_reversion,2026-12-18,1.0,0.9869370641537591,0.004390383882893367,0.0,baseline
 fx,AUDJPY=X,rsi_reversion,2026-12-21,1.0,0.9909666509638866,0.004082921755079294,0.0,baseline
+fx,AUDJPY=X,rsi_reversion,2026-12-22,1.0,0.9954703408518992,0.004544744148182955,0.0,baseline
 fx,AUDJPY=X,monthly_momentum,2026-12-08,1.0,0.9999171730927926,-8.28269072074006e-05,0.0005,baseline
 fx,AUDJPY=X,monthly_momentum,2026-12-09,1.0,1.0022875438062702,0.002370567060215434,0.0,baseline
 fx,AUDJPY=X,monthly_momentum,2026-12-10,1.0,1.0081755654918847,0.005874583318928872,0.0,baseline
@@ -761,12 +813,14 @@ fx,AUDJPY=X,monthly_momentum,2026-12-16,1.0,0.9863302208946231,-0.00349641610223
 fx,AUDJPY=X,monthly_momentum,2026-12-17,1.0,0.9826229720941164,-0.0037586284207575815,0.0,baseline
 fx,AUDJPY=X,monthly_momentum,2026-12-18,1.0,0.9869370641537591,0.004390383882893367,0.0,baseline
 fx,AUDJPY=X,monthly_momentum,2026-12-21,1.0,0.9909666509638866,0.004082921755079294,0.0,baseline
+fx,AUDJPY=X,monthly_momentum,2026-12-22,1.0,0.9954703408518992,0.004544744148182955,0.0,baseline
 fx,AUDJPY=X,random_hold_s1,2026-12-14,1.0,0.9993481358314409,-0.0006518641685591131,0.0005,baseline
 fx,AUDJPY=X,random_hold_s1,2026-12-15,0.0,0.990480565207643,-0.008873354845876813,0.0005,baseline
 fx,AUDJPY=X,random_hold_s1,2026-12-16,0.0,0.990480565207643,0.0,0.0,baseline
 fx,AUDJPY=X,random_hold_s1,2026-12-17,0.0,0.990480565207643,0.0,0.0,baseline
 fx,AUDJPY=X,random_hold_s1,2026-12-18,0.0,0.990480565207643,0.0,0.0,baseline
 fx,AUDJPY=X,random_hold_s1,2026-12-21,0.0,0.990480565207643,0.0,0.0,baseline
+fx,AUDJPY=X,random_hold_s1,2026-12-22,0.0,0.990480565207643,0.0,0.0,baseline
 crypto,BTC-USD,buy_and_hold,2026-12-05,1.0,0.9455665505943046,-0.05443344940569539,0.003,baseline
 crypto,BTC-USD,buy_and_hold,2026-12-06,1.0,1.0200940848394409,0.07881786236864485,0.0,baseline
 crypto,BTC-USD,buy_and_hold,2026-12-07,1.0,1.0419533952845237,0.02142871992883233,0.0,baseline
@@ -783,7 +837,8 @@ crypto,BTC-USD,buy_and_hold,2026-12-17,1.0,0.9841248087923565,0.0178227354319742
 crypto,BTC-USD,buy_and_hold,2026-12-18,1.0,1.0045731570218441,0.02077820622628157,0.0,baseline
 crypto,BTC-USD,buy_and_hold,2026-12-19,1.0,1.0341152696387326,0.02940762692133725,0.0,baseline
 crypto,BTC-USD,buy_and_hold,2026-12-20,1.0,1.020036471765342,-0.013614340960567128,0.0,baseline
-crypto,BTC-USD,buy_and_hold,2026-12-21,1.0,1.0091851222411286,-0.01063819757879192,0.0,baseline
+crypto,BTC-USD,buy_and_hold,2026-12-21,1.0,0.9887799623518374,-0.0306425410058232,0.0,baseline
+crypto,BTC-USD,buy_and_hold,2026-12-22,1.0,1.0022427897429858,0.013615594878284787,0.0,baseline
 crypto,BTC-USD,sma_trend,2026-12-05,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,sma_trend,2026-12-06,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,sma_trend,2026-12-07,0.0,1.0,0.0,0.0,baseline
@@ -801,6 +856,7 @@ crypto,BTC-USD,sma_trend,2026-12-18,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,sma_trend,2026-12-19,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,sma_trend,2026-12-20,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,sma_trend,2026-12-21,0.0,1.0,0.0,0.0,baseline
+crypto,BTC-USD,sma_trend,2026-12-22,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,donchian_breakout,2026-12-08,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,donchian_breakout,2026-12-09,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,donchian_breakout,2026-12-10,0.0,1.0,0.0,0.0,baseline
@@ -815,6 +871,7 @@ crypto,BTC-USD,donchian_breakout,2026-12-18,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,donchian_breakout,2026-12-19,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,donchian_breakout,2026-12-20,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,donchian_breakout,2026-12-21,0.0,1.0,0.0,0.0,baseline
+crypto,BTC-USD,donchian_breakout,2026-12-22,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,rsi_reversion,2026-12-08,1.0,0.9947723908943503,-0.005227609105649678,0.003,baseline
 crypto,BTC-USD,rsi_reversion,2026-12-09,1.0,1.0604478348623054,0.06602057372029546,0.0,baseline
 crypto,BTC-USD,rsi_reversion,2026-12-10,1.0,0.9859201217376216,-0.07027947125221956,0.0,baseline
@@ -828,7 +885,8 @@ crypto,BTC-USD,rsi_reversion,2026-12-17,1.0,0.9416663344122537,0.017822735431974
 crypto,BTC-USD,rsi_reversion,2026-12-18,1.0,0.9612324717050181,0.02077820622628157,0.0,baseline
 crypto,BTC-USD,rsi_reversion,2026-12-19,1.0,0.9895000376175942,0.02940762692133725,0.0,baseline
 crypto,BTC-USD,rsi_reversion,2026-12-20,1.0,0.9760286467249744,-0.013614340960567017,0.0,baseline
-crypto,BTC-USD,rsi_reversion,2026-12-21,1.0,0.9656454611385532,-0.01063819757879192,0.0,baseline
+crypto,BTC-USD,rsi_reversion,2026-12-21,1.0,0.9461206488948463,-0.0306425410058232,0.0,baseline
+crypto,BTC-USD,rsi_reversion,2026-12-22,1.0,0.9590026443561785,0.013615594878285009,0.0,baseline
 crypto,BTC-USD,monthly_momentum,2026-12-08,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,monthly_momentum,2026-12-09,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,monthly_momentum,2026-12-10,0.0,1.0,0.0,0.0,baseline
@@ -843,6 +901,7 @@ crypto,BTC-USD,monthly_momentum,2026-12-18,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,monthly_momentum,2026-12-19,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,monthly_momentum,2026-12-20,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,monthly_momentum,2026-12-21,0.0,1.0,0.0,0.0,baseline
+crypto,BTC-USD,monthly_momentum,2026-12-22,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,random_hold_s1,2026-12-14,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,random_hold_s1,2026-12-15,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,random_hold_s1,2026-12-16,0.0,1.0,0.0,0.0,baseline
@@ -851,6 +910,7 @@ crypto,BTC-USD,random_hold_s1,2026-12-18,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,random_hold_s1,2026-12-19,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,random_hold_s1,2026-12-20,0.0,1.0,0.0,0.0,baseline
 crypto,BTC-USD,random_hold_s1,2026-12-21,0.0,1.0,0.0,0.0,baseline
+crypto,BTC-USD,random_hold_s1,2026-12-22,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,buy_and_hold,2026-12-05,1.0,0.937375215968506,-0.06262478403149396,0.003,baseline
 crypto,ETH-USD,buy_and_hold,2026-12-06,1.0,1.0103573310536393,0.07785795254862538,0.0,baseline
 crypto,ETH-USD,buy_and_hold,2026-12-07,1.0,1.0180008138306964,0.0075651282394182395,0.0,baseline
@@ -867,7 +927,8 @@ crypto,ETH-USD,buy_and_hold,2026-12-17,1.0,1.0131573821168478,0.0562241120154025
 crypto,ETH-USD,buy_and_hold,2026-12-18,1.0,1.0693159245647392,0.05542923877291028,0.0,baseline
 crypto,ETH-USD,buy_and_hold,2026-12-19,1.0,1.1035987557102545,0.03206052613447219,0.0,baseline
 crypto,ETH-USD,buy_and_hold,2026-12-20,1.0,1.087221033513126,-0.01484028693615913,0.0,baseline
-crypto,ETH-USD,buy_and_hold,2026-12-21,1.0,1.0703937555088712,-0.015477329342940549,0.0,baseline
+crypto,ETH-USD,buy_and_hold,2026-12-21,1.0,1.0487602718035491,-0.035375292166027195,0.0,baseline
+crypto,ETH-USD,buy_and_hold,2026-12-22,1.0,1.0620286740488782,0.012651511124188053,0.0,baseline
 crypto,ETH-USD,sma_trend,2026-12-05,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,sma_trend,2026-12-06,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,sma_trend,2026-12-07,0.0,1.0,0.0,0.0,baseline
@@ -885,6 +946,7 @@ crypto,ETH-USD,sma_trend,2026-12-18,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,sma_trend,2026-12-19,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,sma_trend,2026-12-20,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,sma_trend,2026-12-21,0.0,1.0,0.0,0.0,baseline
+crypto,ETH-USD,sma_trend,2026-12-22,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,donchian_breakout,2026-12-08,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,donchian_breakout,2026-12-09,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,donchian_breakout,2026-12-10,0.0,1.0,0.0,0.0,baseline
@@ -899,6 +961,7 @@ crypto,ETH-USD,donchian_breakout,2026-12-18,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,donchian_breakout,2026-12-19,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,donchian_breakout,2026-12-20,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,donchian_breakout,2026-12-21,0.0,1.0,0.0,0.0,baseline
+crypto,ETH-USD,donchian_breakout,2026-12-22,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,rsi_reversion,2026-12-08,1.0,0.9878266626227686,-0.012173337377231364,0.003,baseline
 crypto,ETH-USD,rsi_reversion,2026-12-09,1.0,1.0436712116220477,0.056532741129913244,0.0,baseline
 crypto,ETH-USD,rsi_reversion,2026-12-10,1.0,1.0011215330459151,-0.040769236616197246,0.0,baseline
@@ -913,6 +976,7 @@ crypto,ETH-USD,rsi_reversion,2026-12-18,1.0,1.047256507368912,0.0554292387729102
 crypto,ETH-USD,rsi_reversion,2026-12-19,1.0,1.080832101992909,0.03206052613447219,0.0,baseline
 crypto,ETH-USD,rsi_reversion,2026-12-20,0.0,1.0775896056869303,-0.0030000000000000027,0.003,baseline
 crypto,ETH-USD,rsi_reversion,2026-12-21,0.0,1.0775896056869303,0.0,0.0,baseline
+crypto,ETH-USD,rsi_reversion,2026-12-22,0.0,1.0775896056869303,0.0,0.0,baseline
 crypto,ETH-USD,monthly_momentum,2026-12-08,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,monthly_momentum,2026-12-09,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,monthly_momentum,2026-12-10,0.0,1.0,0.0,0.0,baseline
@@ -927,6 +991,7 @@ crypto,ETH-USD,monthly_momentum,2026-12-18,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,monthly_momentum,2026-12-19,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,monthly_momentum,2026-12-20,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,monthly_momentum,2026-12-21,0.0,1.0,0.0,0.0,baseline
+crypto,ETH-USD,monthly_momentum,2026-12-22,0.0,1.0,0.0,0.0,baseline
 crypto,ETH-USD,random_hold_s1,2026-12-14,1.0,0.9385917410745807,-0.061408258925419346,0.003,baseline
 crypto,ETH-USD,random_hold_s1,2026-12-15,1.0,0.9359785682779314,-0.002784142116632693,0.0,baseline
 crypto,ETH-USD,random_hold_s1,2026-12-16,1.0,0.9219036434334549,-0.015037657187356723,0.0,baseline
@@ -934,4 +999,5 @@ crypto,ETH-USD,random_hold_s1,2026-12-17,1.0,0.9737368571492652,0.05622411201540
 crypto,ETH-USD,random_hold_s1,2026-12-18,1.0,1.027710349906175,0.05542923877291028,0.0,baseline
 crypto,ETH-USD,random_hold_s1,2026-12-19,1.0,1.0606592844380096,0.03206052613447219,0.0,baseline
 crypto,ETH-USD,random_hold_s1,2026-12-20,1.0,1.0449187963154483,-0.014840286936159242,0.0,baseline
-crypto,ETH-USD,random_hold_s1,2026-12-21,1.0,1.0287462439682449,-0.015477329342940771,0.0,baseline
+crypto,ETH-USD,random_hold_s1,2026-12-21,1.0,1.0079544886060159,-0.035375292166027084,0.0,baseline
+crypto,ETH-USD,random_hold_s1,2026-12-22,1.0,1.0207066360312902,0.012651511124188053,0.0,baseline
